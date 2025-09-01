@@ -1,0 +1,111 @@
+{{ header }} 
+{{ content_top }}
+<style>
+    .error{
+        color: #ff0000;
+        display: none;
+    }
+</style>
+<section class="become-a-partner">
+    <div class="container">
+        <div class="become-a-partner-content">
+            <h2>Downloads</h2>
+            <p>At DATACOM, we are here to help you navigate the countless and varied structured cabling system and component options on the market and choose the best products or solutions for your business. Browse our catalogue of superior quality products for your next cabling project.</p>
+        </div>
+        <div class="downloads-pdfs"> 
+            {% if downloads %}
+                {% for t in downloads %}
+                    <div class="pdf-info">
+                        <!-- <img src="{{ t.image }}"> -->
+                        <h1><span class="fa fa-file-pdf-o fa-3x"></span></h1>
+                        <div class="pdf-info-bottom">
+                            <h1>{{ t.name }}</h1>
+                            <a href="javascript:void(0);"  data-id="{{ t.download_id }}" data-url="{{ t.url }}" class="download-dcom"><i class="fa fa-download"></i><span class="pdf">Download</span></a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %} 
+            {% endif %}
+
+        </div>
+        <div class="pagination"> 
+            <div class="col-sm-12 text-center">{{ pagination }}</div> 
+        </div>
+    </div>
+</section>
+
+<div class="modal download-sheets-modal" id="download-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" action="" id="files-form">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title">Download File</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Email" >
+                        <p class="error" id="error-email"></p>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number" >
+                        <p class="error" id="error-phone"></p>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="company" name="company" placeholder="Company Name">
+                        <p class="error" id="error-company"></p>
+                    </div>
+                </div>
+
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <!-- <button type="submit" class="btn btn-primary">Submit</button> -->
+                    <button type="submit" class="continue-btn"><b>Submit</b><i class="fa fa-chevron-right"></i></button>
+                </div>
+                <input type="hidden" name="download_id" value="">
+            </form>
+        </div>
+    </div>
+</div>
+
+{{ content_bottom }}
+{{ footer }}  
+<script type="text/javascript">
+    $(".download-dcom").on('click', function () {
+        $("form#files-form").trigger('reset');
+        var file_id = $(this).data('id');
+        $("input[name='download_id']").val(file_id);
+        $("#download-modal").modal('show');
+    });
+    $("form#files-form").on('submit', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: "index.php?route=downloads/downloads/add_download",
+            type: 'POST',
+            data: $("form#files-form").serialize(),
+
+            beforeSend: function (xhr) { 
+                $(".error").text('');
+                $(".error").attr('style', 'display:none;');
+            }, success: function (json) {
+                var json = JSON.parse(json);
+                if (json.error) {
+                    $.each(json.error, function (index, value) {
+                        $("#error-" + index).text(value);
+                        $("#error-" + index).attr('style', 'display:block;');
+                    });
+                } else {
+                    $("form#files-form").trigger('reset');
+                    $("#download-modal").modal('hide');
+                    window.location.replace(json.redirect);
+                }
+            }, error: function (jqXHR, textStatus, errorThrown) {
+
+            }
+
+        }); 
+    });
+</script>

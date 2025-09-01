@@ -1,0 +1,87 @@
+{{ header }} 
+{% if content_top  %}
+    {{ content_top }}
+    <script>
+        $("section.header-hero").addClass('section-inner-banner');
+    </script>
+    
+{% endif %}
+<article id="page-data">
+    <section class="section-lifestyle-menu">
+        <div class="container">
+            {% if categories %}
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="lifestyle-menu-nav">
+                            <ul class="nav nav-pills justify-content-center">
+                                {% for category in categories %}
+                                    <li class="nav-item">
+
+                                        <a data-category="{{ category.category_id }}" class="request-data nav-link {{category.category_id==category_id?'active':''}}" data-toggle="pill" href="{{ category.href }}">{{ category.name }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="lifestyle-menu-content">
+                <div class="tab-content">
+                    <div class="tab-pane container active" id="{{category_id}}">
+                        <div class="row">
+                            {% if blogs %}
+                                {% for blog in blogs %}
+                                    <div class="col-md-4">
+                                        <div class="article-box">
+                                            <div class="article-image">
+                                                <a href="{{ blog.href }}"><img src="{{ blog.image }}" class="img-responsive"></a>
+                                            </div>
+                                            <div class="article-info">
+                                                <span class="date">{{ blog.date }}</span>
+                                                <div class="article-content">
+                                                    <a href="{{ blog.href }}"><h2>{{ blog.title }}</h2></a>
+                                                    <p>{{ blog.description }}</p>
+                                                    <a href="{{ blog.href }}" class="learn-more">Learn more</a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="not-found text-center text-warning">Sorry! No blogs found</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="category_id_hidden" value="{{ category_id }}">
+    </section>
+    {% if pagination %}
+        <div class="pagination" id="pagination">
+            <div class="container">
+                <div class="row">
+                    {{ pagination }}
+                </div>
+            </div>
+        </div>
+        <script>
+            $("div.pagination ul").removeClass('pagination');
+            $("div.pagination ul").addClass("nav justify-content-center");
+            $("div.pagination ul li a").addClass("request-data");
+        </script>
+    {% endif %}
+    <script>
+        $(function () {
+            $(".request-data").on('click', function (e) {
+                e.preventDefault();
+                requestData($(this));
+            });
+        });
+        $("section.header-hero").addClass('section-inner-banner');
+    </script>
+</article>
+
+{{ content_bottom }}
+{{ footer }}  

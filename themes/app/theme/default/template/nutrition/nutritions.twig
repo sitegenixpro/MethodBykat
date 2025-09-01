@@ -1,0 +1,84 @@
+{{ header }} 
+{% if content_top1  %}
+    {{ content_top1 }}
+    <script>
+        $("section.header-hero").addClass('section-inner-banner');
+    </script>
+{% endif %}
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+    <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script> 
+
+         
+     
+<article id="page-data">
+    <section class="section-lifestyle-menu">
+        <div class="container">
+
+            {% if categories %}
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="lifestyle-menu-nav">
+                            <ul class="nav nav-pills justify-content-center">
+                                {% for category in categories %}
+                                    <li class="nav-item">
+                                        <a data-category="{{ category.category_id }}" class="request-data nav-link {{category.category_id==category_id?'active':''}}" data-toggle="pill" href="{{ category.href }}">{{ category.name }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div> 
+                </div>
+            {% endif %}
+            <div class="lifestyle-menu-content">
+                <div class="tab-content">
+                    <div class="tab-pane container active" id="{{category_id}}">
+                        <div class="row">
+                            {% if nut %}
+                                {% for nut in nut %}
+                                    <div class="col-md-4">
+                                        <div class="article-box">
+                                            <div class="article-image">
+                                                <a data-fancybox="gallery"  href="{{ nut.image1 }}"><img src="{{ nut.image }}" class="img-responsive"></a>
+                                            </div>
+                                            
+                                        </div>
+
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="not-found text-center text-warning">Sorry! No Nutrition found</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="category_id_hidden" value="{{ category_id }}">
+    </section>
+    {% if pagination %}
+        <div class="pagination" id="pagination">
+            <div class="container">
+                <div class="row">
+                    {{ pagination }}
+                </div>
+            </div>
+        </div>
+        <script>
+            $("div.pagination ul").removeClass('pagination');
+            $("div.pagination ul").addClass("nav justify-content-center");
+            $("div.pagination ul li a").addClass("request-data");
+        </script>
+    {% endif %}
+    <script>
+        $(function () {
+            $(".request-data").on('click', function (e) {
+                e.preventDefault();
+                requestData($(this));
+            });
+        });
+        
+    </script>
+</article>
+
+{{ content_bottom }}
+{{ footer }}  

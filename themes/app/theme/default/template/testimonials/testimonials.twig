@@ -1,0 +1,39 @@
+{{ header }} 
+{{ content_top }}
+<div class="container testimonial-cont">
+    {% if testimonials|length > 0 %}
+        <section class="home-testimonials testimonial-page">
+            <div class="container-fluid">
+                <div class="row">
+
+
+
+                    {% for testimonial in testimonials %}
+                    <div class="col-xl-4 col-lg-6 col-md-6 testimonial-right">
+                        <div class="item">
+                            <div class="testimonial-box">
+                                <div class="testimonial-box-top">
+                                    <!-- <img src="{{ testimonial.image }}"> 
+                                    <img src="/image/catalog/testimonials/testimonial-pic.png"> -->
+                                    <div class="testimonial-text">
+                                        {{ testimonial.text }}
+                                    </div>
+                                    <h4>{{ testimonial.author }}</h4>
+                                    <span>{{ testimonial.designation }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    
+                </div>
+            </div>
+        </section>
+    {% endif %}
+    <div class="row">
+        <div class="col-sm-12 text-center">{{ pagination }}</div>
+    </div>
+</div> 
+{{ content_bottom }}
+{{ footer }}  

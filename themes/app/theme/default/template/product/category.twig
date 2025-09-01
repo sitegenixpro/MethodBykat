@@ -1,0 +1,205 @@
+{{ header }}
+<section class="listingBanner" style="background-image: url('{{ banner }}') !important;">
+    <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="cumb">
+                        <ul>
+                            {% for breadcrumb in breadcrumbs %}
+                                <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                                {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="deatailHead">
+                        <h1>{{ heading_title }}</h1> 
+                    </div>
+                </div>
+            </div>
+        </div> 
+   
+
+</section>
+{% if categories|length > 0 %} 
+    <section class="cateGories">
+        <div class="container">
+            <div class="row">
+                <div class="catHeading">
+                    <h3>Our Categories</h3>
+                </div> 
+                <div class="owlThree owl-carousel">
+                    {% for category in categories %}
+                        <div class="col-md-12 testiColon">
+                            <div class="catcolms">
+                                <a href="{{ category.href }}"><img src="{{category.image}}"></a>
+                                <div class="inertext">
+                                    <a href="{{ category.href }}">{{ category.name }}</a>
+                                </div>
+                            </div>
+                        </div> 
+                    {% endfor %}
+                </div> 
+            </div>
+        </div>
+    </section> 
+{% endif %}
+
+<div class="container" id="content"> 
+    <div class="row product-empty">
+        {{ column_left }}
+        {% if column_left and column_right %}
+            {% set class = 'col-sm-6' %}
+        {% elseif column_left or column_right %}
+            {% set class = 'col-sm-9' %}
+        {% else %}
+            {% set class = 'col-sm-12' %}
+        {% endif %}
+        <div class="{{ class }} product-list">
+            {{ content_top }} 
+            {% if products %}
+                <div class="row" style="display:none;"> 
+                    <div class="col-md-4 col-xs-6">
+                        <div class="form-group input-group input-group-sm">
+                            <label class="input-group-addon" for="input-sort">{{ text_sort }}</label>
+                            <select id="input-sort" class="form-control" onchange="location = this.value;">
+                                {% for sorts in sorts %}
+                                    {% if sorts.value == '%s-%s'|format(sort, order) %}
+                                        <option value="{{ sorts.href }}" selected="selected">{{ sorts.text }}</option>
+                                    {% else %}
+                                        <option value="{{ sorts.href }}">{{ sorts.text }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-xs-6">
+                        <div class="form-group input-group input-group-sm">
+                            <label class="input-group-addon" for="input-limit">{{ text_limit }}</label>
+                            <select id="input-limit" class="form-control" onchange="location = this.value;"> 
+                                {% for limits in limits %}
+                                    {% if limits.value == limit %} 
+                                        <option value="{{ limits.href }}" selected="selected">{{ limits.text }}</option> 
+                                    {% else %} 
+                                        <option value="{{ limits.href }}">{{ limits.text }}</option> 
+                                    {% endif %}
+                                {% endfor %} 
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                {% for product in products %} 
+                    <div class="productBlock">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-4 padd">
+                                    <div class="imgBlock">
+                                        <img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}">
+                                    </div>
+                                </div>  
+                                <div class="col-md-5 padd">
+                                    <div class="discripBlock">
+                                        <a href="{{ product.href }}"><h5>{{ product.name }}</h5> </a>
+                                                {% if product.stock is empty %}
+                                            <p class="outof-stock">Standard lead time is 8 - 10 weeks</p>
+                                        {% endif %}
+                                        <div class="cate">
+                                            {% if product.productCatsNames %}
+                                            <div class="product-features">
+                                                <span class="heading">Category</span>
+                                                <span>{{product.productCatsNames}}</span>
+                                            </div>
+                                            {% endif %}
+                                            {% if attribute_groupss %}
+                                            {% for attr in attribute_groupss %} 
+                                            <div class="product-features">
+                                                <span class="heading">{{attr.name}}:</span>
+                                                <span>{{attr.text}}</span>
+                                            </div>
+                                            {% endfor %}
+                                            {% endif %}
+                                            {% if product.model %}
+                                            <div class="product-features">
+                                                <span class="heading">Part Number:</span>
+                                                <span>{{product.model}}</span>
+                                            </div>
+                                            {% endif %}
+                                            {% if product.length_class %}
+                                            <div class="product-features">
+                                                <span class="heading">Unit of Measure:</span>
+                                                <span>{{product.length_class}}</span>
+                                            </div>
+                                            {% endif %}
+
+                                            <!-- <ul class="catelist"> 
+                                                {% if product.productCatsNames %}
+                                                    <li>Category:</li>
+                                                    {% endif %} 
+                                                    {% for attr in product.attr %} 
+                                                    <li>{{attr.name}}:</li>
+                                                    {% endfor %}
+                                                    {% if product.model %}
+                                                    <li>Part Number:</li>
+                                                    {% endif %}   
+                                                    {% if product.length_class %}
+                                                     <li>Unit of Measure:</li>
+                                                    {% endif %}   
+                                            </ul>
+                                            <ul class="cateLis">
+                                                {% if product.productCatsNames %}
+                                                    <li>{{product.productCatsNames}}</li>
+                                                    {% endif %} 
+
+                                                {% for attr in product.attr %} 
+                                                    <li>{{attr.text}}</li>
+                                                    {% endfor %}
+
+                                                {% if product.model %}
+                                                    <li>{{product.model}}</li>
+                                                    {% endif %}
+                                                {% if product.length_class %}
+                                                    <li>{{product.length_class}}</li>
+                                                    {% endif %}
+                                            </ul>  -->
+
+                                        </div>
+                                    </div> 
+                                </div>
+                                <div class="col-md-3 padd">
+                                    <div class="downloadBlock">
+                                        {% if product.price %}
+                                            <p class="tagIcon">{{product.price}}</p>
+                                        {% else %}
+                                            <a href='{{ login }}'><p class="tagIcon">Login to see the Price</p></a>
+                                        {% endif %} 
+                                        {% if product.downloadurl %}
+                                            <a href="{{product.downloadurl}}"><span class="downSheet"><p>Download<br>Datasheet</p></span></a>
+                                                    {% endif %} 
+                                        <div class="cartButton">
+                                            <button onclick="cart.add('{{ product.product_id }}', '{{ product.minimum }}');"><p><span class="landlineico"></span>Add to Cart</p></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}  
+                <div class="row">
+                    <div class="col-sm-12 text-left">{{ pagination }}</div>
+                </div>
+            {% endif %}
+            {% if not products %}
+                <p class="empty">{{ text_empty }}</p>
+                <div class="buttons">
+                    <div class="pull-right">
+                        <button class="continue-btn">
+                            <a href="{{ continue }}">{{ button_continue }}</a>
+                            <i class="fa fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            {% endif %}
+            {{ content_bottom }}
+        </div>
+        {{ column_right }}
+    </div> 
+</div> 
+{{ footer }} 

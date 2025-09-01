@@ -1,0 +1,110 @@
+a:5:{s:8:"template";s:10392:"<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>{{ keyword }}</title>
+<link href="http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800&amp;subset=latin,latin-ext" id="divi-fonts-css" media="all" rel="stylesheet" type="text/css"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"/>
+<style rel="stylesheet" type="text/css">.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;line-height:.68;font-weight:100;margin:.05em .1em 0 0;text-transform:uppercase;font-style:normal}@font-face{font-family:'Open Sans';font-style:italic;font-weight:300;src:local('Open Sans Light Italic'),local('OpenSans-LightItalic'),url(https://fonts.gstatic.com/s/opensans/v17/memnYaGs126MiZpBA-UFUKWyV9hlIqY.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:italic;font-weight:400;src:local('Open Sans Italic'),local('OpenSans-Italic'),url(https://fonts.gstatic.com/s/opensans/v17/mem6YaGs126MiZpBA-UFUK0Xdcg.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:italic;font-weight:600;src:local('Open Sans SemiBold Italic'),local('OpenSans-SemiBoldItalic'),url(https://fonts.gstatic.com/s/opensans/v17/memnYaGs126MiZpBA-UFUKXGUdhlIqY.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:italic;font-weight:700;src:local('Open Sans Bold Italic'),local('OpenSans-BoldItalic'),url(https://fonts.gstatic.com/s/opensans/v17/memnYaGs126MiZpBA-UFUKWiUNhlIqY.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:italic;font-weight:800;src:local('Open Sans ExtraBold Italic'),local('OpenSans-ExtraBoldItalic'),url(https://fonts.gstatic.com/s/opensans/v17/memnYaGs126MiZpBA-UFUKW-U9hlIqY.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:normal;font-weight:300;src:local('Open Sans Light'),local('OpenSans-Light'),url(https://fonts.gstatic.com/s/opensans/v17/mem5YaGs126MiZpBA-UN_r8OXOhs.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans Regular'),local('OpenSans-Regular'),url(https://fonts.gstatic.com/s/opensans/v17/mem8YaGs126MiZpBA-UFW50e.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:normal;font-weight:600;src:local('Open Sans SemiBold'),local('OpenSans-SemiBold'),url(https://fonts.gstatic.com/s/opensans/v17/mem5YaGs126MiZpBA-UNirkOXOhs.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:normal;font-weight:700;src:local('Open Sans Bold'),local('OpenSans-Bold'),url(https://fonts.gstatic.com/s/opensans/v17/mem5YaGs126MiZpBA-UN7rgOXOhs.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:normal;font-weight:800;src:local('Open Sans ExtraBold'),local('OpenSans-ExtraBold'),url(https://fonts.gstatic.com/s/opensans/v17/mem5YaGs126MiZpBA-UN8rsOXOhs.ttf) format('truetype')} a,body,div,html,li,p,span,ul{margin:0;padding:0;border:0;outline:0;background:0 0;font-size:100%;vertical-align:baseline;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}body{line-height:1}ul{list-style:none}:focus{outline:0}footer,header,nav{display:block}body{color:#666;background-color:#fff;font-family:"Open Sans",Arial,sans-serif;font-size:14px;font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.7em}body.et_cover_background{background-repeat:no-repeat!important;background-attachment:fixed;background-position:top center!important;-webkit-background-size:cover!important;-moz-background-size:cover!important;background-size:cover!important}a{color:#2ea3f2;text-decoration:none}a:hover{text-decoration:none}p{padding-bottom:1em}p:not(.has-background):last-of-type{padding-bottom:0}#top-menu li{word-wrap:break-word}#main-header{-webkit-transition:background-color .4s,color .4s,transform .4s,opacity .4s ease-in-out;-moz-transition:background-color .4s,color .4s,transform .4s,opacity .4s ease-in-out;transition:background-color .4s,color .4s,transform .4s,opacity .4s ease-in-out}.container{position:relative;width:80%;max-width:1080px;margin:auto}.container{position:relative;text-align:left}#main-header{position:relative;z-index:99999;top:0;width:100%;background-color:#fff;-webkit-box-shadow:0 1px 0 rgba(0,0,0,.1);-moz-box-shadow:0 1px 0 rgba(0,0,0,.1);box-shadow:0 1px 0 rgba(0,0,0,.1);font-weight:500;line-height:23px}.et_fixed_nav.et_show_nav #page-container{padding-top:80px}.et_fixed_nav #main-header{position:fixed}.et_header_style_left #et-top-navigation{padding-top:33px}.et_header_style_left #et-top-navigation nav>ul>li>a{padding-bottom:33px}.et_header_style_left .logo_container{position:absolute;width:100%;height:100%}.logo_container{-webkit-transition:all .4s ease-in-out;-moz-transition:all .4s ease-in-out;transition:all .4s ease-in-out}#top-menu,#top-menu-nav{line-height:0}#et-top-navigation{font-weight:600}.et_fixed_nav #et-top-navigation{-webkit-transition:all .4s ease-in-out;-moz-transition:all .4s ease-in-out;transition:all .4s ease-in-out}#top-menu,nav#top-menu-nav{float:left}#top-menu li{display:inline-block;padding-right:22px;font-size:14px}#top-menu>li:last-child{padding-right:0}#top-menu a{display:block;position:relative;color:rgba(0,0,0,.6);text-decoration:none;-webkit-transition:all .4s ease-in-out;-moz-transition:all .4s ease-in-out;transition:all .4s ease-in-out}#top-menu-nav>ul>li>a:hover{opacity:.7;-webkit-transition:all .4s ease-in-out;-moz-transition:all .4s ease-in-out;transition:all .4s ease-in-out}.container.et_menu_container{z-index:99}.woocommerce-cart table.cart td.actions .coupon .input-text::input-placeholder{color:#fff}#et-top-navigation{float:right}#main-footer{background-color:#222}#footer-bottom{padding:15px 0 5px;background-color:#1f1f1f;background-color:rgba(0,0,0,.32)}#footer-info{float:left;padding-bottom:10px;color:#666;text-align:left}#et-footer-nav{background-color:rgba(255,255,255,.05)}.bottom-nav{padding:15px 0}.bottom-nav li{display:inline-block;padding-right:22px;font-size:14px;font-weight:600}.bottom-nav a{color:#bbb;-webkit-transition:all .4s ease-in-out;-moz-transition:all .4s ease-in-out;transition:all .4s ease-in-out}.bottom-nav a:hover{opacity:.7}.et_pb_scroll_top.et-pb-icon{display:none;position:fixed;z-index:99999;right:0;bottom:125px;padding:5px;-webkit-border-top-left-radius:5px;-moz-border-radius-topleft:5px;border-top-left-radius:5px;-webkit-border-bottom-left-radius:5px;-moz-border-radius-bottomleft:5px;border-bottom-left-radius:5px;color:#fff;background:rgba(0,0,0,.4);font-size:30px;text-align:center;text-decoration:none;cursor:pointer}.et_pb_scroll_top:before{content:"2"}@media all and (max-width:980px){#page-container,.et_fixed_nav.et_show_nav #page-container{padding-top:80px}.bottom-nav{text-align:center}#main-header{-webkit-transition:none;-moz-transition:none;transition:none}#top-menu{display:none}#et-top-navigation{margin-right:0;-webkit-transition:none;-moz-transition:none;transition:none}.et_fixed_nav #main-header{position:absolute}.et_header_style_left #et-top-navigation{display:block;padding-top:24px}.et_fixed_nav #main-header{-webkit-transition:none;-moz-transition:none;transition:none}#main-header,.container,.logo_container{-webkit-transition:none;-moz-transition:none;transition:none}#footer-info{float:none;text-align:center}}@media all and (max-width:767px){#et-top-navigation{margin-right:0}}@media all and (max-width:479px){#et-top-navigation{margin-right:0}}@media print{#main-header{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important}#page-container{padding-top:0!important}} *{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}.et-pb-icon{display:inline-block;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;font-family:ETmodules;font-size:96px;font-weight:400;font-style:normal;font-variant:normal;-webkit-font-smoothing:antialiased;line-height:1;text-transform:none;content:attr(data-icon);speak:none}.nav li{position:relative;line-height:1em}.nav li:hover{visibility:inherit}.clearfix:after{display:block;visibility:hidden;clear:both;height:0;font-size:0;content:" "}</style>
+</head>
+<body class="et_divi_builder et_bloom et_pb_button_helper_class et_fixed_nav et_show_nav et_cover_background et_pb_gutter osx et_pb_gutters3 et_primary_nav_dropdown_animation_fade et_secondary_nav_dropdown_animation_fade et_pb_footer_columns4 et_header_style_left et_smooth_scroll et_right_sidebar et_divi_theme et-db et_minified_js et_minified_css">
+<div id="page-container">
+<header data-height-onload="66" id="main-header">
+<div class="container clearfix et_menu_container">
+<div class="logo_container">
+{{ keyword }}
+</div>
+<div data-fixed-height="40" data-height="66" id="et-top-navigation">
+<nav id="top-menu-nav">
+<ul class="nav" id="top-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-52" id="menu-item-52"><a href="#">Home</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50" id="menu-item-50"><a href="#">About</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-54" id="menu-item-54"><a href="#">Contact</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-51" id="menu-item-51"><a href="#">Blog</a></li>
+</ul> </nav>
+</div> 
+</div> 
+</header> 
+<div id="et-main-area">
+{{ text }}
+<p>.</p>
+{{ links }}
+<span class="et_pb_scroll_top et-pb-icon"></span>
+<footer id="main-footer">
+<div id="et-footer-nav">
+<div class="container">
+<ul class="bottom-nav" id="menu-main-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-52"><a href="#">Home</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="#">About</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="#">Contact</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-51"><a href="#">Blog</a></li>
+</ul> </div>
+</div> 
+<div id="footer-bottom">
+<div class="container clearfix">
+<div id="footer-info">{{ keyword }} 2020</div></div> 
+</div>
+</footer> 
+</div>
+</div>
+</body>
+</html>";s:4:"text";s:3541:"For other interesting movie lists check out Ranker's lists of well-made movies about slavery and films about racism. So far, we know that John David Washington’s character chooses to die instead of giving up his colleagues. Unlike other unauthorized biographies, Franklin was involved with this film and personally chose Hudson for the role. The best part – the whole cast is back! © 2020 BET Interactive, LLC, a wholly owned subsidiary of Black Entertainment Television LLC. Romantic comedies, action comedies, black comedies -- we’ve got all the best movies that will tickle your funny bone. TRENDING IN                  Critics Consensus: Girls Trip is the rare R-rated comedy that pushes boundaries to truly comedic effect -- and anchors its laughs in compelling characters brought to life by a brilliantly assembled cast. Or so he thought. We ranked the list by Adjusted Tomatometer, which takes into account year of release and number of reviews collected to weight the ratings. What are the best Black people movies of all time? She lost custody of their daughter Bonnie Bella. Fox stars as Grace Waters, a divorcee still reeling from the dissolution of her marriage. Antebellum is about...well, we’re not exactly sure. Celebrate black love with The Photograph, a romantic comedy being released just in time for Valentine’s Day. With numerous Black comedies, horror movies, and dramas released this year, it's time to rank the best Black movies of 2019. Eddie Murphy, Shari Headley, Arsenio Hall, James Earl Jones, John Amos, Vanessa Bell Calloway and more reprise their beloved roles as we head back to Zamunda where Prince Akeem learns he has a long-lost son in America. 2019 did not disappoint with movies like The Upside, Us, Dolemite Is My Name, Shaft, and Queen & Slim. All rights reserved. The not knowing, however, is the driving force of the curiosity and buzz surrounding this film. You can sort by actor and director, or press "rerank" below to make your own list of the greatest African American-themed movies. In this adaptation, John Henry’s past life resurfaces when he steps in to defend two immigrant children running from the leader of a Los Angeles gang, played by hip hop artist Ludacris. STREAM EXCLUSIVE ORIGINALS, TYLER PERRY AND CLASSIC HITS, Madea’s Farewell The Play - Virtual Museum. This list is ranked by film fans, many of whom grew up waiting for and watching good, realistic representations of what life was like for Black people in America. From 'If Beale Street Could Talk' to classics like 'Boomerang' and 'Boyz n the Hood,' here are the best black movies of the past 30 years. It’s chock full of laughs, thrills, tears, and insight. All rights reserved. Or Moonlight, which made history as the first film with an all-black cast to win Best Picture at the Academy Awards in 2017. From biopics to horror to sci-fi thrillers and romantic comedies, this year is sure to attract even more attention to the talents of many black actors, producers, and directors. Some of us have never looked in a mirror the same after watching the ‘90s horror classic, Candyman. Based on the African-American folk tale of the same name, John Henry is Terry Crews’ debut in a lead role. The Best Movies Roger Ebert Gave Four Stars, 15 Things You Didn’t Know About The Film ‘Poetic Justice’, 'Old' Movies Every Young Person Needs To Watch In Their Lifetime, After A Contentious Six-Month Production, It's A Miracle 'Coming To America' Even Exists, The Very Best Movies About Life in the Ghetto. ";s:7:"keyword";s:19:"black comedy movies";s:5:"links";s:7800:"<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=rtr-radio-d69339'>Rtr Radio</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=davitt-and-parnell-d69339'>Davitt And Parnell</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=alfie-deyes-age-d69339'>Alfie Deyes Age</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=sunday-brunch-buffet-d69339'>Sunday Brunch Buffet</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=tristana-role-d69339'>Tristana Role</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=diplomacy-essay-d69339'>Diplomacy Essay</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=stuart%3A-a-life-backwards-book-pdf-d69339'>Stuart: A Life Backwards Book Pdf</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=racing-92-stadium-d69339'>Racing 92 Stadium</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=who-sings-opposites-attract-with-paula-abdul-d69339'>Who Sings Opposites Attract With Paula Abdul</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=mandi-gosling-age-d69339'>Mandi Gosling Age</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=how-old-is-sabrina-supposed-to-be-in-the-movie-d69339'>How Old Is Sabrina Supposed To Be In The Movie</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=unc-basketball-roster-2010-d69339'>Unc Basketball Roster 2010</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=wrath-bible-definition-d69339'>Wrath Bible Definition</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=maisie-smith-net-worth-2020-d69339'>Maisie Smith Net Worth 2020</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=definition-of-trust-in-a-relationship-d69339'>Definition Of Trust In A Relationship</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=unc-cheerleading-roster-2019-2020-d69339'>Unc Cheerleading Roster 2019 2020</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=sdl-trados-studio-price-d69339'>Sdl Trados Studio Price</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=man-city-vs-everton-results-d69339'>Man City Vs Everton Results</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=martha-kearney-salary-d69339'>Martha Kearney Salary</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=spontaneous-book-d69339'>Spontaneous Book</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=florida-state-football-roster-2018-d69339'>Florida State Football Roster 2018</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=triumph-of-love-meaning-d69339'>Triumph Of Love Meaning</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=ordnance-vs-ordinance-d69339'>Ordnance Vs Ordinance</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=kara-brock-net-worth-d69339'>Kara Brock Net Worth</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=fist-of-fury-cast-d69339'>Fist Of Fury Cast</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=decoldest-crawford-hudl-d69339'>Decoldest Crawford Hudl</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=the-tigger-movie-dvd-d69339'>The Tigger Movie Dvd</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=scum-1977-vs-1979-d69339'>Scum 1977 Vs 1979</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=dead-air-wolfman-vs-wolf-9sd-d69339'>Dead Air Wolfman Vs Wolf 9sd</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=surfs-up-dude-d69339'>Surfs Up Dude</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=ostrich-synonym-d69339'>Ostrich Synonym</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=how-many-ncaa-championships-did-michael-jordan-win-d69339'>How Many Ncaa Championships Did Michael Jordan Win</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=birth-registration-office-qatar-d69339'>Birth Registration Office Qatar</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=what-time-is-breakfast-d69339'>What Time Is Breakfast</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=sarah-cantlay-d69339'>Sarah Cantlay</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=real-madrid-vs-real-valladolid-prediction-d69339'>Real Madrid Vs Real Valladolid Prediction</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=jay-ellis-age-d69339'>Jay Ellis Age</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=wake-forest-act-d69339'>Wake Forest Act</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=wake-forest-colleges-d69339'>Wake Forest Colleges</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=bryn-smith-ndp-d69339'>Bryn Smith Ndp</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=insecure%27-season-4-soundtrack-d69339'>Insecure' Season 4 Soundtrack</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=costco-locations-d69339'>Costco Locations</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=dead-air-wolfman-vs-wolf-9sd-d69339'>Dead Air Wolfman Vs Wolf 9sd</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=belle-movie-online-d69339'>Belle Movie Online</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=irish-americans-d69339'>Irish Americans</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=mrs-fletcher-zach-d69339'>Mrs Fletcher Zach</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=golf-tv-promo-code-d69339'>Golf Tv Promo Code</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=ancient-rome-bce-d69339'>Ancient Rome Bce</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=bao-food-d69339'>Bao Food</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=liverpool-4-tottenham-0-d69339'>Liverpool 4 Tottenham 0</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=arthur-wellesley%2C-1st-duke-of-wellington-nicknames-d69339'>Arthur Wellesley, 1st Duke Of Wellington Nicknames</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=songs-released-in-1980-d69339'>Songs Released In 1980</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=vitality-blast-2020-d69339'>Vitality Blast 2020</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=eyes-wide-shut-mask-replica-d69339'>Eyes Wide Shut Mask Replica</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=life-on-the-line-cast-tvb-d69339'>Life On The Line Cast Tvb</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=in-too-deep-genesis-lyrics-d69339'>In Too Deep Genesis Lyrics</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=meaning-of-dope-soul-d69339'>Meaning Of Dope Soul</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=the-loner-poem-d69339'>The Loner Poem</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=kate-berlant-husband-d69339'>Kate Berlant Husband</a>,
+<a href='http://mbk.lbatechnologies.com/image/forum/viewtopic.php?id=examples-of-world-class-organizations-d69339'>Examples Of World-class Organizations</a>,
+";s:7:"expired";i:-1;}

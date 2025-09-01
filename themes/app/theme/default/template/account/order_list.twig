@@ -1,0 +1,91 @@
+{{ header }}
+{{ content_top }}
+<section class="my-account-section">
+    <div class="container p-0">
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar -->
+            {{ column_left }}
+            <!-- /#sidebar-wrapper -->
+            <div id="page-content-wrapper">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light sidebar-menu-icon">
+                    <span class="navbar-toggler-icon" id="menu-toggle"></span>
+                </nav>
+                <div class="account-tabs-content">
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="orderhistory" role="tabpanel">
+                            <div class="tab-title">
+                                <h2>
+                                    Order History
+                                </h2>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="dtOrder" class="order-table table-sm" cellspacing="0" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th class="th-sm">ID</th>
+                                            <th class="th-sm">Date</th>
+                                            <th class="th-sm">Status</th>
+                                            <th class="th-sm">Total Amount</th>
+                                            <th class="th-sm">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if orders %}
+                                            {% for order in orders %}
+                                                <tr>
+
+                                                <tr class="cart-spacing">
+                                                    <td>
+                                                        <div class="order-text">
+                                                            <p>#{{ order.order_id }}</p>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="order-text">
+                                                            <p>{{ order.date_added }}</p>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="order-text">
+                                                            <p>{{ order.status }}</p>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="order-text">
+                                                            <p>{{ order.total }}</p>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="delete text-center">
+                                                            <a href="{{ order.view }}"><img src="{{ THEME_PATH }}images/see-history.png" class="img-responsive"></a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        {% else %}
+                                            <tr><td colspan="5" class=""><div class="order-text"><p class="text-center">{{ text_empty }}</p></div></td></tr>
+                                                    {% endif %}  
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="pagination">
+                                <div class="container">
+                                    <div class="row">
+                                        {{ pagination }}
+                                    </div>
+                                </div>
+                                <script>
+                                    $("div.pagination ul").removeClass('pagination');
+                                    $("div.pagination ul").addClass("nav justify-content-center");
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>    
+
+{{ content_bottom }}
+{{ footer }}

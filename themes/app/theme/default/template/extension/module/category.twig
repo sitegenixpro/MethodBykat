@@ -1,0 +1,26 @@
+<section class="ourPro">
+    <div class="container">
+        <div class="proHeading">
+            <h3>Our Products</h3>
+            <p>An industry pioneer in the UAE and GCC, and a trusted name within the structured cable marketplace, DATACOM has a long history of providing high quality, reliable products that deliver excellent value. Browse our inventory of products, and see how DATACOM can maximize business efficiencies by providing proven performance and complementing the design and build of your passive cabling solutions.</p>
+        </div>
+        <div class="row" id="home-categories"> 
+            {% set counter = 1 %}
+            {% for category in categories %}
+                {% if counter < 4 %}
+                    <div class="col-md-4">
+                        <div class="copperS">
+                            <img src="{{ category.image }}" alt='{{ category.name }}'>
+                            <a href='javascript:void(0);' class="home-categories" data-category="{{ category.category_id }}"> <p>{{ category.name }}</p></a>
+                        </div>
+                    </div> 
+                {% endif %}
+                {% set counter = counter + 1 %}
+            {% endfor %} 
+
+        </div>
+    </div>
+</section> 
+<script>
+   
+</script>

@@ -1,0 +1,344 @@
+/*Check out Start*/
+:root {
+    --main-bg-color:#303438;
+}
+#checkout-checkout select{
+    background-position-x: 95%;
+    background-position-y: 50%;
+}
+#checkout-checkout #accordion .panel-heading .panel-title {
+    margin: 0;
+    background-color: var(--main-bg-color);
+    padding: 20px;
+    /*white-space: nowrap;*/
+    color: #ffffff;
+}
+#checkout-checkout #accordion,
+#account-account > .row,
+#account-edit > .row,
+#account-password > .row,
+#account-address > .row,
+#account-wishlist > .row,
+#account-order > .row,
+#account-return > .row{
+    margin: 50px 0;
+}
+#checkout-checkout #accordion .panel.panel-default {
+    margin: 10px 0px;
+}
+#checkout-checkout .panel-heading .panel-title a {
+    color: #ffffff;
+}
+#checkout-checkout div#accordion .panel-body {
+    width: 90%;
+    margin: auto;
+    margin-top: 40px !important;
+    margin-bottom: 100px;
+    position: relative;
+}
+#checkout-checkout div#accordion .panel-body form.form-horizontal {
+    padding-top: 75px;
+}
+#checkout-checkout div#accordion .panel-body form.form-horizontal .radio:nth-child(3) {
+    left: 0;
+    right: unset;
+    top: 33px;
+}
+#checkout-checkout div#accordion .panel-body form.form-horizontal .radio {
+    width: auto;
+}
+#checkout-checkout div#accordion .panel-body form.form-horizontal .radio {
+    position: relative;
+    top: 0;
+    display: flex;
+    justify-content: flex-start;
+}
+#checkout-checkout div#accordion .panel-body form.form-horizontal .radio label {
+    font-family: 'Raleway', sans-serif;
+}
+span.required {
+    color: var(--main-bg-color);
+}
+#checkout-checkout #payment-existing select,
+#checkout-checkout #shipping-existing select{
+    border: 1px solid #d5d5d5;
+    width: 100%;
+    height: 50px;
+    border-radius: 50px;
+    padding: 0 18px;
+    font-size: 16px;
+    color: #060606;
+    font-family: 'Raleway', sans-serif;
+    background-position-x: 98%;
+    background-position-y: 50%;
+}
+#checkout-checkout #payment-new .form-group .input-icons input,
+#checkout-checkout #payment-new .form-group .input-icons select,
+#checkout-checkout #shipping-new .form-group .input-icons input,
+#checkout-checkout #shipping-new .form-group .input-icons select
+{
+    border: 1px solid #d5d5d5;
+    width: 100%;
+    height: 50px;
+    border-radius: 50px;
+    padding: 0 18px;
+    font-size: 16px;
+    color: #060606;
+    font-family: 'Raleway', sans-serif;
+}
+.continue-btn i{
+    display: none;
+}
+#checkout-checkout #payment-new .form-group .input-icons input::placeholder,
+#checkout-checkout #shipping-new .form-group .input-icons input::placeholder{
+    color: #060606 !important;
+    font-size: 12px;
+    font-family: 'Raleway', sans-serif;
+}
+#checkout-checkout #payment-new .form-group .frmplaceholder,
+#checkout-checkout #shipping-new .form-group .frmplaceholder{
+    position: absolute;
+    pointer-events: none;
+    top: 7px;
+    bottom: 0;
+    height: 33px;
+    font-size: 16px;
+    left: 34px;
+    line-height: 33px;
+    color: #060606;
+    z-index: 1;
+    font-family: 'Raleway', sans-serif;
+}
+#checkout-checkout .frmplaceholder > span {
+    color: #ff0012;
+    font-size: 16px;
+    font-family: 'Raleway', sans-serif;
+}
+#checkout-checkout .frmplaceholder.hide {
+    opacity: 0;
+}
+#checkout-checkout input#button-payment-address,
+#checkout-checkout input#button-shipping-address,
+#checkout-checkout input#button-shipping-method,
+#checkout-checkout input#button-payment-method,
+#checkout-checkout input#button-confirm,
+/*#checkout-checkout input#button-register,*/
+#checkout-checkout input#button-account,
+#checkout-checkout input#button-login,
+.continue-btn {
+    font-family: 'Raleway', sans-serif;
+    color: #ffffff;
+    background: var(--main-bg-color);
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin: 26px 0 36px;
+    border: none;
+}
+#checkout-checkout input#button-register{
+    font-family: 'Raleway', sans-serif;
+    color: #ffffff;
+    background: var(--main-bg-color);
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    text-transform: uppercase;
+    /*margin: 0 0 36px;*/
+    border: none;
+}
+#register-button-parent label{
+    margin-top: 10px;
+}
+#register-button-parent{
+    margin: 0 0 36px; 
+}
+.continue-btn a{
+    color: #ffffff;
+}
+div#collapse-shipping-method .panel-body p:first-child,
+div#collapse-payment-method .panel-body p:first-child {
+    color: var(--main-bg-color);
+}
+div#collapse-payment-method .buttons .pull-left >a,
+#common-success div#content p > a {
+    color: var(--main-bg-color);
+}
+/*#collapse-checkout-confirm .panel-body .table-responsive table thead{
+border-top: 1px solid #bcbcbc;
+border-color: #bcbcbc;
+}*/
+#collapse-checkout-confirm .panel-body .table-responsive table thead {
+    background: #303438;
+}
+#collapse-checkout-confirm .panel-body .table-responsive table thead td{
+    color: #ffffff;
+    white-space: nowrap;
+    padding: 1em 1.5rem;
+    font-weight: bold;
+    border: none;
+    text-align: left !important;
+}
+#collapse-checkout-confirm .panel-body .table-responsive table tbody tr{
+    border-bottom: 1px solid #808184;
+}
+#collapse-checkout-confirm .panel-body .table-responsive table tbody tr td a, #collapse-checkout-confirm .panel-body .table-responsive table tbody tr td {
+    font-size: 14px;
+    margin: 0;
+    color: #808184;
+    padding: 1.4em 1.5rem;
+    text-decoration: none;
+    border: none;
+    text-align: left !important;
+}
+#collapse-checkout-confirm .panel-body .table-responsive table tbody tr td a, #collapse-checkout-confirm .panel-body .table-responsive table tbody tr td{
+    font-size: 14px;
+    margin: 0;
+    color: #808184;
+    padding: 1.4em 1.5rem;
+    text-decoration: none;
+    border: none;
+    text-align: left !important;
+}
+#collapse-checkout-confirm .panel-body .table-responsive table tfoot tr td {
+    border: none;
+}
+div#common-success div#content, div#error-not-found div#content, div#account-login div#content, div#account-register div#content, .row.product-empty {
+    margin: 50px 0px;
+}
+.panel-body p{
+    text-align: left !important;
+}
+#collapse-checkout-option .btn.btn-primary, #collapse-payment-address .btn.btn-primary{
+    color: #fff;
+    background-color: var(--main-bg-color) !important;
+    border-color: var(--main-bg-color) !important;
+}
+#collapse-checkout-option a,#collapse-payment-address a,#collapse-payment-method a {
+    color: var(--main-bg-color) !important;
+}
+/*#collapse-checkout-option input:checked {
+  background-color: var(--main-bg-color) !important;
+}*/
+#collapse-payment-address .panel-body, #collapse-checkout-option .panel-body, #collapse-shipping-address .panel-body{
+margin-bottom: 0 !important;
+}   
+/*Check out End*/
+
+label.radio-cont-ctm {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+label.radio-cont-ctm input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+label.radio-cont-ctm .checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  width: 22px;
+  background-color: #eee;
+  border-radius: 50%;
+}
+
+label.radio-cont-ctm:hover input ~ .checkmark {
+  background-color: #ccc;
+}
+
+label.radio-cont-ctm input:checked ~ .checkmark {
+  background-color: #303438;
+}
+
+label.radio-cont-ctm .checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+label.radio-cont-ctm input:checked ~ .checkmark:after {
+  display: block;
+}
+
+label.radio-cont-ctm .checkmark:after {
+  top: 7px;
+  left: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+}
+
+label.checkbox-cont-ctm {
+
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+label.checkbox-cont-ctm input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+label.checkbox-cont-ctm span.checkbox-checkmark {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  height: 20px;
+  width: 20px;
+  background-color: #eee;
+}
+
+label.checkbox-cont-ctm:hover input ~ span.checkbox-checkmark {
+  background-color: #ccc;
+}
+
+label.checkbox-cont-ctm input:checked ~ span.checkbox-checkmark {
+  background-color: #303438;
+}
+
+label.checkbox-cont-ctm span.checkbox-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+label.checkbox-cont-ctm input:checked ~ span.checkbox-checkmark:after {
+  display: block;
+}
+
+label.checkbox-cont-ctm span.checkbox-checkmark:after {
+  left: 8px;
+  top: 4px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}

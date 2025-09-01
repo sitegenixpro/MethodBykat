@@ -1,0 +1,81 @@
+{{ header }} 
+{#{% if content_top  %}#}
+{{ content_top }}
+<script>
+    $("section.header-hero").addClass('section-inner-banner');
+</script>
+{#{% endif %}#}
+<article id="page-data">
+
+    <section class="section-traing-video training-video-page">
+        <div class="container">
+            <div class="row training-video-flex">
+                {% if videos %}
+                    {% for video in videos %}
+                        <div class="col-md-12">
+                            <div class="video-box">
+                                <div class="video-thumbnail">
+                                    {% if video.image %}
+                                        <img src="{{ video.image }}" class="img-responsive">
+                                    {% endif %}
+                                </div>
+                                <div class="video-play-icon">
+                                    <button type="button" class="vimeo-button" data-toggle="modal" data-target="#video-popup" data-vimeo="{{ video.vimeo_id }}"><img src="{{ THEME_PATH }}images/video-library-play.png"></button>
+                                </div>
+                                <div class="video-title">
+                                    <h3>{{ video.title }}</h3>
+                                   {% if video.duration %} <label>Duration: {{ video.duration }}</label>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="not-found text-center text-warning">Sorry! No Videos found</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <div id="video-popup" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><img src="{{ THEME_PATH }}images/video-popup-close.png"></button>
+                </div>
+                <div class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if pagination %}
+        <div class="pagination" id="pagination">
+            <div class="container">
+                <div class="row">
+                    {{ pagination }}
+                </div>
+            </div>
+        </div>
+        <script>
+            $("div.pagination ul").removeClass('pagination');
+            $("div.pagination ul").addClass("nav justify-content-center");
+            $("div.pagination ul li a").addClass("request-data");
+        </script>
+    {% endif %}
+    <script>
+        $(function () {
+            $(".request-data").on('click', function (e) {
+                e.preventDefault();
+                requestData($(this));
+            });
+            $(".vimeo-button").on('click', function (e) {
+                e.preventDefault();
+                vimeoVideo($(this));
+            });
+        });
+
+    </script>
+</article>
+
+{{ content_bottom }}
+{{ footer }}  

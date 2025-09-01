@@ -1,0 +1,71 @@
+{{ header }}
+{{ content_top }}  
+{% if instagram_feeds %}
+    <section class="instagram-gallery" id="instagram">
+        <div class="insta-waper">
+            <div class="container">
+                <h5>@METHODMVT</h5>
+                <h3>insta gallery</h3>
+                <div class="instagram-wraper row" id="insta-feeds">
+                    {% for instagram in instagram_feeds %}
+                        <div class="col-3 instagram-box">
+                            <a href="{{ instagram.permalink?instagram.permalink:'https://www.instagram.com/'~instagram.username }}" target="_blank"> 
+                                <img src="{{ instagram.thumbnail_url?instagram.thumbnail_url:instagram.media_url }}">
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+    <input type="hidden" value="{{ paging.cursors.after }}" name="" id="next_feeds">
+    <script type="text/javascript">
+        $(window).on("scroll", function () {
+
+            if ($(window).scrollTop() + window.innerHeight >= (document.body.scrollHeight - 200)) {
+                if ($("#next_feeds").val() != '') {
+                    $.ajax({
+                        url: "index.php?route=instagram/gallery/next",
+                        type: 'POST',
+                        timeout: 2000,
+                        async: false,
+                        dataType: 'json',
+                        data: "next=" + $("#next_feeds").val(),
+                        beforeSend: function (xhr) {
+
+                        },
+                        success: function (data, textStatus, jqXHR) {
+
+                            if (data['instagram_feeds']) {
+                                var html = ``;
+                                $.each(data['instagram_feeds'], function (index, insta) {
+                                    console.log(insta['permalink']);
+                                    var thumb = insta['thumbnail_url'] ? insta['thumbnail_url'] : insta['media_url'];
+                                    var permalink = insta['permalink'] ? insta['permalink'] : `https://www.instagram.com/` + insta['username'];
+                                    html += ` <div class="col-3 instagram-box">
+                                                <a href="` + permalink + `" target="_blank"> 
+                                                    <img src="` + thumb + `">
+                                                </a>
+                                              </div>`;
+                                });
+                                $("#insta-feeds").append(html);
+                                if (data['next'])
+                                    $("#next_feeds").val(data['paging']['cursors']['after']);
+                                else
+                                    $("#next_feeds").val('');
+                            } else {
+                                $("#next_feeds").val('');
+                            }
+                        }, complete: function (jqXHR, textStatus) {
+
+                        }, error: function (jqXHR, textStatus, errorThrown) {
+
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+{% endif %}
+{{ content_bottom }} 
+{{ footer }}

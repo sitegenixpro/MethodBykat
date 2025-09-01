@@ -1,0 +1,117 @@
+{{ header }}
+{{ content_top }}
+<section class="my-account-section">
+    {% if alert_message %}
+     <div class="alert alert-warning text-center  alert-dismissible">
+        {% if subs_active %}
+         <strong>Hi {{ firstname }} </strong> Your Subscription Will Expire in {{  subDays }} Days.
+             <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {% endif %}
+        {% if subs_link %}
+         <strong>Hi {{ firstname }} </strong> {{ alert_message }} Please click <a href="/index.php?route=account/account/subscription">here</a> for subcsribe thanks.
+             <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {% endif %}
+        {% if days_message %}
+            <strong>Hi {{ firstname }} </strong> Your Trial Period Will Be Expire in {{  trialDays }} Days. Please click <a href="/index.php?route=account/account/subscription">here</a> for subcsribe thanks.  
+             <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {% endif %}
+        {% if special_case %}
+            <strong>Hi {{ firstname }} </strong> {{ alert_message }}
+             <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {% endif %}
+        </div>
+    {% endif %}
+    <div class="container p-0">
+              
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar -->
+            {{ column_left }}
+            <!-- /#sidebar-wrapper -->
+            <div id="page-content-wrapper">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light sidebar-menu-icon">
+                    <span class="navbar-toggler-icon" id="menu-toggle"></span>
+                </nav>
+                <div class="account-tabs-content">
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="myaccount" role="tabpanel">
+                            <div class="tab-title">
+                                <h2>
+                                    My Account
+                                </h2>
+                            </div>
+                            <form action="{{ action }}" method="post" enctype="multipart/form-data" id="edit-form">
+                                {% if success %}
+                                    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}</div>
+                                {% endif %}
+                                {% if error_warning %}
+                                    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+                                {% endif %}
+                                <div class="account-form-fields">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <div class="form-fields">
+                                                    <input type="text" class="form-control" name="firstname" id="firstname" value="{{ firstname }}" placeholder="Full Name">
+                                                    <div class="line"></div>
+                                                    <span class="fa fa-pencil"></span>
+                                                </div>
+                                                {% if error_firstname %}
+                                                    <div class="text-danger">{{ error_firstname }}</div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <div class="form-fields">
+                                                    <input type="email" name="email" id="email" class="form-control" value="{{ email }}" placeholder="Email">
+                                                    <div class="line"></div>
+                                                    <!-- <span class="fa fa-pencil"></span> -->
+                                                </div>
+                                                {% if error_email %}
+                                                    <div class="text-danger">{{ error_email }}</div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <div class=form-fields>
+                                                    <input type="text" class="form-control" id="address" value="{{ address }}" name="address"  placeholder="Address">
+                                                    <div class="line"></div>
+                                                    <span class="fa fa-pencil"></span>
+                                                </div>
+                                                {% if error_address %}
+                                                    <div class="text-danger">{{ error_address }}</div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="save-changes">
+                                                <button class="btn btn-default">Save Changes</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ footer }}
+<script type="text/javascript">
+
+    $(document).ready(function () {
+    {#   if ($("form#edit-form div.text-danger").length) {
+
+           $('html, body').animate({
+               scrollTop: $("form#edit-form div.text-danger").first().offset().top 
+           }, 1000);
+       }#}
+
+           });
+
+</script>

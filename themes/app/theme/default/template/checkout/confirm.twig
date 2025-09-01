@@ -1,0 +1,66 @@
+{% if not redirect %}
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <td class="">{{ column_name }}</td>
+        <td class="">{{ column_model }}</td>
+        <td class="">{{ column_quantity }}</td>
+        <td class="">{{ column_price }}</td>
+        <td class="">{{ column_total }}</td>
+      </tr>
+    </thead>
+    <tbody>
+    
+    {% for product in products %}
+    <tr>
+      <td class=""><a href="{{ product.href }}">{{ product.name }}</a> {% for option in product.option %} <br />
+        &nbsp;<small> - {{ option.name }}: {{ option.value }}</small> {% endfor %}
+        {% if product.recurring %} <br />
+        <span class="label label-info">{{ text_recurring_item }}</span> <small>{{ product.recurring }}</small> {% endif %}</td>
+      <td class="">{{ product.model }}</td>
+      <td class="">{{ product.quantity }}</td>
+      <td class="">{{ product.price }}</td>
+      <td class="">{{ product.total }}</td>
+    </tr>
+    {% endfor %}
+    {% for voucher in vouchers %}
+    <tr>
+      <td class="">{{ voucher.description }}</td>
+      <td class=""></td>
+      <td class="">1</td>
+      <td class="">{{ voucher.amount }}</td>
+      <td class="">{{ voucher.amount }}</td>
+    </tr>
+    {% endfor %}
+      </tbody>
+    
+    <tfoot>
+    
+    {% for total in totals %}
+    <tr>
+      <td colspan="4" class=""><strong>{{ total.title }}:</strong></td>
+      <td class="">{{ total.text }}</td>
+    </tr>
+    {% endfor %}
+      </tfoot>
+    
+  </table>
+</div>
+    <script type="text/javascript"><!--
+    $(function(){
+    if ($(window).width() <= 425) {  
+        $(".checkout-page-container .table-responsive tfoot tr td").attr("colspan","2");
+    }  
+    else{
+        $(".checkout-page-container .table-responsive tfoot tr td").attr("colspan","4");
+    }   
+});
+//--></script> 
+{{ payment }}
+{% else %} 
+<script type="text/javascript"><!--
+
+location = '{{ redirect }}';
+//--></script> 
+{% endif %} 

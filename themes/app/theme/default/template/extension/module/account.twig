@@ -1,0 +1,36 @@
+{% if logged %}
+    <div class="bg-light" id="sidebar-wrapper">
+        <div class="account-sidebar list-group">
+            <ul class="nav nav-tabs account-page-list" id="myTab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ edit }}" >My account</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"  href="{{ payment }}" >Payment history</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ order }}">ORDER HISTORY</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ password }}" >CHANGE PASSWORD</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ wishlist }}" >MY WISHLIST</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ logout }}" >Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <script>
+        var curr_page = $("#curr_page").val();
+        $("#sidebar-wrapper ul a").each(function () {
+            var href = $(this).attr('href');
+            if (curr_page === href) {
+                $(this).closest('li').addClass('active');
+            }
+        });
+    </script>
+{% endif %}
+

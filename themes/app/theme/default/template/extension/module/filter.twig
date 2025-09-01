@@ -1,0 +1,36 @@
+    <div class="productFilter">
+					<h4>Product Filters</h4>
+  				 {% for filter_group in filter_groups %}
+  					 <p>{{ filter_group.name }}</p>
+  					 <div class="sideFlex">
+	  					 <div class="typesBar">
+                {% for filter in filter_group.filter %}
+		  					 	<div class="custCheck">
+			  					 	 <p>
+							 	 	    <input type="checkbox" name="filter[]"  id="ab{{ filter.filter_id }}" value="{{ filter.filter_id }}" 
+                        {% if filter.filter_id in filter_category %}
+                          checked="checked"
+                        {% endif %}
+                        >
+							 	 	    <label for="ab{{ filter.filter_id }}">{{ filter.name }}
+							 	 	    </label>
+			  					 	 </p>
+		  					 	</div>
+                 {% endfor %} 
+	  					 </div> 
+	  				</div> 
+          {% endfor %}  
+ </div>
+ 
+<script type="text/javascript"><!--
+
+$('input[name^=\'filter\']').on('click', function() {
+	filter = [];
+
+	$('input[name^=\'filter\']:checked').each(function(element) {
+		filter.push(this.value);
+	});
+
+	location = '{{ action }}&filter=' + filter.join(',');
+});
+//--></script> 

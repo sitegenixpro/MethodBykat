@@ -1,0 +1,130 @@
+{{ header }} 
+{#{% if content_top  %}#}
+    {{ content_top }}
+    <script> 
+        $(".headertop-nav").addClass('section-inner-banner');
+    </script>
+{#{% endif %}#}
+<div class="hero-image" style="background-image: url('image/catalog/video-library-banner.jpg');">
+         
+        </div>
+<style type="text/css">
+    section.live-classes-sec {
+        padding-top: 100px;
+        padding-bottom: 56px;
+    }
+
+.live-class-box {
+    background: rgb(225, 212, 219);
+    margin-bottom: 15px;
+    border-radius: 50px;
+    padding: 25px 35px;
+}
+.live-class-box:nth-child(even) {
+    background: rgb(241,234,238);
+    border: 4px solid rgb(225, 212, 219);
+}
+    .live-class-details {
+    display: flex;
+    justify-content: space-between;
+}
+.live-class-title span {
+    display: block;
+}
+.live-class-title label {
+    font-weight: 700;
+}
+.live-class-time span {
+    display: block;
+    font-weight: 700;
+}
+.live-class-time label.duration {
+    display: block;
+    text-align: right;
+}
+.live-class-details a.join-now {
+    background-color: rgb(146,146,146);
+    color: #fff;
+    padding: 8px 25px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: block;
+}
+.live-class-details p.description {
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+.live-classes-sec .iphone-mockup {
+    text-align: center;
+}
+.live-classes-sec .iphone-mockup img {
+    max-width: 80%;
+    margin: 0 auto;
+    height: 560px;
+}
+@media (max-width: 480px) {
+    .live-class-details {
+        flex-direction: column;
+    }
+    .live-class-time label.duration {
+        text-align: left;
+    }
+    .live-class-details p.description {
+        margin-bottom: 1rem;
+    }
+    .live-class-details a.join-now {
+        display: inline-block;
+    }
+    .live-classes-sec .iphone-mockup {
+        padding: 50px 15px;
+    }
+}
+</style>
+
+<section class="live-classes-sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                 {% for videos in videos %}
+                <div class="live-class-box">
+                    <div class="live-class-details">
+                        <div class="live-class-title">
+                            <span class="day">{{videos.day}}</span>
+                            <label class="title">{{videos.name}}</label>
+                        </div>
+                        <div class="live-class-time">
+                            <span class="time">{{videos.time}}</span>
+                            <label class="duration">{{videos.duaration}}</label>
+                        </div>
+                    </div>
+                    <div class="live-class-details">
+                        <div class="live-class-title">
+                            <p class="description">Description:{{videos.description}}</p>
+                        </div>
+                        <div class="live-class-time">
+                            <a href="{{videos.link}}" class="join-now">Join</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                
+
+            </div>
+
+            <div class="col-md-4">
+                <div class="iphone-mockup">
+                    <img src="/themes/app/theme/default/images/iphone-mockup.png">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{ content_bottom }}
+{{ footer }}  

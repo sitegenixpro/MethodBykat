@@ -1,0 +1,35 @@
+{{ header }} 
+{{ content_top }} 
+
+{% if banner %}
+    <section class="listingBanner" style="background-image: url('{{banner}}');">
+
+    {% else %}
+        <section class="listingBanner" style="background-image: url('/image/catalog/slider/banner-1.jpg');">
+        {% endif %}
+        <h1>{{ title }}</h1>
+    </section>
+    <div class="careerDetail">
+        <div class="container">
+            <div class="row">
+                <h3>{{ title }}</h3>
+                {% if date_added %}
+                    <div class="desigNation">
+                        <span class="jobTittle">Date:</span>
+                        <span>{{ date_added }}</span>
+                    </div>
+                {% endif %}
+                {% if education %}
+                    <div class="desigNation">
+                        <span class="jobTittle">Education:</span>
+                        <span>{{ education }}</span>
+                    </div>
+                {% endif %}
+                {{ description }}
+                <br>
+                <a>send us your sv</a>
+            </div>
+        </div>
+    </div>
+    {{ content_bottom }}
+    {{ footer }}  

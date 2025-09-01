@@ -1,0 +1,157 @@
+
+<style>
+    #alert-message .alert{
+        margin-bottom: 0;
+        background: transparent;
+    }
+    #alert-message a{
+       color: #212121;font-weight: 500;
+       
+    }
+   {# #alert-message button.close{
+        display: none;
+    }#}
+</style>
+<div class="modal fade" id="message-modal"  tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="alert-message" style="border: none;">
+        </div>
+    </div>
+</div>
+<footer class="footer"  {% if mbk_mapi_jwt %}
+                style="display:none;"
+                {% endif %}
+                     {% if mbk_mapi_jwt %}
+                style="display:none;"
+                {% endif %}
+                  {% if mobile=='/index.php?route=account/member/mobile' %}
+                style="display:none;"
+                {% endif %}
+                {% if mobile=='/index.php?route=register/member/mobile' %}
+                style="display:none;"
+                {% endif %}
+                  {% if mobile=='/get-register-mobile' %}
+                style="display:none;"
+                {% endif %}
+                  {% if mobile=='/index.php?route=account/register/mobile/' %}
+                style="display:none;"
+                {% endif %}
+                 {% if mobile=='/index.php?route=account/register/mobile/' %}
+                style="display:none;"
+                {% endif %}
+                 {% if mobile=='/index.php?route=account/register/mobile' %}
+                style="display:none;"
+                {% endif %}
+                
+                    
+                    >
+    <div class="container"  {% if mbk_mapi_jwt %}
+                style="display:none;"
+                {% endif %}
+                    
+                    
+                    
+                    >
+        <div class="row">
+            <div class="col-3 footer-wraper padding-none">
+                <h4>Download app</h4>
+                <img src="{{THEME_PATH}}images/donwloadapp-icon.png">
+            </div>
+            <div class="col-3 footer-wraper">
+                <h4>ABOUT</h4>
+                <ul class="column-2">
+                    {% if footer_menus %}
+                        {% for menu in footer_menus %} 
+                            {% if menu.title != 'TERMS AND CONDITIONS ' and menu.title !='Shop' and menu.title !='BILLING TERMS' and menu.title !='Privacy Policy' %}
+                                <li>
+                                    <a href="{{ menu.keyword }}">{{ menu.title }}</a>
+                                </li>
+                           {% endif %}  
+                        {% endfor %}
+                    {% endif %}
+                </ul>
+            </div>
+            
+                {% if categories %}
+            <div class="col-2 footer-wraper">
+                <h4>Shop</h4>
+                <ul>
+                    {% for category in categories %}
+                    <li>
+                        <a href="{{ category.href }}">{{ category.name }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+             <div class="col-2 footer-wraper">
+                <h4>Terms</h4>
+                  <ul>
+                    {% if footer_menus %}
+                        {% for menu in footer_menus %} 
+                            {% if menu.title == 'TERMS AND CONDITIONS ' or menu.title =='BILLING TERMS'  or menu.title =='Privacy Policy' %}
+                                <li>
+                                    <a href="{{ menu.keyword }}">{{ menu.title }}</a>
+                                </li>
+                           {% endif %}  
+                        {% endfor %}
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-2 footer-wraper">
+                {{ config_social_media }}
+            </div>
+        </div>
+        <div class="row bottom">
+            <div class="col-6 footer-bottom-left">
+                <h5>©{{ year }} all rights reserved.</h5>
+            </div>
+            <div class="col-6 footer-bottom-right">
+                <h5>spiralclick  -  dubai web design</h5>
+            </div>
+        </div>
+    </div>
+    <div id="filter-seajax" class="filter-seajax text-center" style="display:none;">
+        <p class="visible-loader"><img src="/themes/app/theme/default/images/loader.gif">Loading ... </p>
+    </div>
+</footer>
+<!-- Link to page
+================================================== -->
+<!-- Optional JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/owl.carousel2.thumbs@0.1.8/dist/owl.carousel2.thumbs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.js"></script>
+<script src="{{THEME_PATH}}/js/jquery.viewbox.min.js"></script>
+<script src="{{THEME_PATH}}/js/owl.carousel.js"></script>
+<script src="{{THEME_PATH}}/js/common.js"></script>
+<script src="{{THEME_PATH}}/js/custom.js"></script>
+<script src="{{THEME_PATH}}/js/highlight.js"></script>
+<script src="{{THEME_PATH}}/js/app.js"></script>
+{% for script in scripts %}
+    <script src="{{ script }}" type="text/javascript"></script>
+{% endfor %} 
+<script>
+    jQuery(document).ready(function(){
+
+    if ( jQuery(window).width() <= 768 ){
+        jQuery('section.section-shop-listing .shop-menu-nav ul.nav').addClass('limit-exceed');
+    }
+    else {
+        var count = jQuery("section.section-shop-listing .shop-menu-nav ul.nav li").length; 
+            if (count > 5) {
+                jQuery("section.section-shop-listing .shop-menu-nav ul.nav li").parent().addClass("limit-exceed");
+            } 
+    }
+    
+});
+$(document).ready(function(){
+$('.carousel-inner').each(function() {
+
+if ($(this).children('div').length === 1) $(this).siblings('.carousel-indicators, .carousel-control-prev, .carousel-control-next').hide();
+
+})
+$('ul.navbar-nav.navtop li.nav-item.faqs a').attr('href', '/contact-us/#faq-section');
+});
+
+</script>
+</body></html>

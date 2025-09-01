@@ -1,0 +1,268 @@
+{{ header }}
+<section class="detailSec">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="slider-container">
+                    {% if thumb or images %}
+                        <div class="slider-for">
+                            {% if thumb %}
+                                <a href="{{ thumb }}" class="item-slick thumbnail">
+                                    <img src="{{ thumb }}" class="img-responsive img-fluid">
+                                </a>
+                            {% endif %}
+                            {% for image in images %}
+                                <a href="{{ image.popup }}" class="item-slick thumbnail">
+                                    <img src="{{ image.popup }}" class="img-responsive img-fluid">
+                                </a>
+                            {% endfor %}
+                        </div>
+                        <div class="slider-nav"> 
+                            {% if thumb %}
+                                <img class="item-slick" src="{{ thumb }}" alt="{{ heading_title }}"> 
+                            {% endif %}
+                            {% for image in images %}
+                                <img class="item-slick" src="{{ image.popup }}" alt="{{ heading_title }}"> 
+                            {% endfor %}
+                        </div>
+                    {% endif %} 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="rightDetail">
+                    <div class="disheading">
+                        <h3>{{ heading_title }}</h3>
+                        <div class="product-wishlist">
+                            <button class="wishlist" onclick="wishlist.add('{{product_id}}')">
+                                <img src="{{ THEME_PATH  }}images/detailWish.png">
+                            </button>
+                        </div>
+                    </div>
+                    <a class="priceTag">{{ price }}</a>
+                    <form id="options-form">
+                        <div class="productInfo">
+
+                            {% if options %}
+
+                                {% for option in options %}
+                                    {% if option.type == 'select' %}
+                                        <div class="form-group{% if option.required %} required {% endif %}">
+                                            <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                                            <select name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}" class="form-control">
+                                                <option value="">{{ text_select }}</option>
+                                                {% for option_value in option.product_option_value %}
+                                                    <option value="{{ option_value.product_option_value_id }}">{{ option_value.name }}
+                                                        {% if option_value.price %}
+                                                            ({{ option_value.price_prefix }}{{ option_value.price }})
+                                                        {% endif %} </option>
+                                                    {% endfor %}
+                                            </select>
+                                        </div>
+                                    {% endif %}
+                                    {% if option.type == 'radio' %}
+                                        <div class="itemSize">
+                                            <h4>{{ option.name }}:</h4>
+                                            <ul class="sizeOption" id="input-option{{ option.product_option_id }}"> 
+                                                {% for key,option_value in option.product_option_value %}
+                                                    <li>
+                                                        <input type="radio" {% if option.required and key==0 %} required {% endif %} id="{{ option_value.product_option_value_id }}" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" />
+                                                        <label for="{{ option_value.product_option_value_id }}">
+                                                            {{ option_value.name }}
+                                                            {#  {% if option_value.price %}
+                                                                  ({{ option_value.price_prefix }}{{ option_value.price }})
+                                                              {% endif %}#} 
+                                                        </label>
+                                                    </li>
+                                                {% endfor %}
+
+                                            </ul>
+                                        </div>
+                                    {% endif %}
+                                    {% if option.type == 'checkbox' %}
+                                        <div class="form-group{% if option.required %} required {% endif %}">
+                                            <label class="control-label">{{ option.name }}</label>
+                                            <div id="input-option{{ option.product_option_id }}"> {% for option_value in option.product_option_value %}
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" />
+                                                        {% if option_value.image %} <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %} {{ option_value.price_prefix }} {{ option_value.price }} {% endif %}" class="img-thumbnail" /> {% endif %}
+                                                        {{ option_value.name }}
+                                                        {% if option_value.price %}
+                                                            ({{ option_value.price_prefix }}{{ option_value.price }})
+                                                        {% endif %} </label>
+                                                </div>
+                                                {% endfor %} </div>
+                                            </div>
+                                            {% endif %}
+                                                {% if option.type == 'text' %}
+                                                    <div class="form-group{% if option.required %} required {% endif %}">
+                                                        <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                                                        <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="form-control" />
+                                                    </div>
+                                                {% endif %}
+                                                {% if option.type == 'textarea' %}
+                                                    <div class="form-group{% if option.required %} required {% endif %}">
+                                                        <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                                                        <textarea name="option[{{ option.product_option_id }}]" rows="5" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="form-control">{{ option.value }}</textarea>
+                                                    </div>
+                                                {% endif %}
+                                                {% if option.type == 'file' %}
+                                                    <div class="form-group{% if option.required %} required {% endif %}">
+                                                        <label class="control-label">{{ option.name }}</label>
+                                                        <button type="button" id="button-upload{{ option.product_option_id }}" data-loading-text="{{ text_loading }}" class="btn btn-default btn-block"><i class="fa fa-upload"></i> {{ button_upload }}</button>
+                                                        <input type="hidden" name="option[{{ option.product_option_id }}]" value="" id="input-option{{ option.product_option_id }}" />
+                                                    </div>
+                                                {% endif %}
+                                                {% if option.type == 'date' %}
+                                                    <div class="form-group{% if option.required %} required {% endif %}">
+                                                        <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                                                        <div class="input-group date">
+                                                            <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD" id="input-option{{ option.product_option_id }}" class="form-control" />
+                                                            <span class="input-group-btn">
+                                                                <button class="btn btn-default" type="button"><i class="fa fa-calendar"></i></button>
+                                                            </span></div>
+                                                    </div>
+                                                {% endif %}
+                                                {% if option.type == 'datetime' %}
+                                                    <div class="form-group{% if option.required %} required {% endif %}">
+                                                        <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                                                        <div class="input-group datetime">
+                                                            <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD HH:mm" id="input-option{{ option.product_option_id }}" class="form-control" />
+                                                            <span class="input-group-btn">
+                                                                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                                                            </span></div>
+                                                    </div>
+                                                {% endif %}
+                                                {% if option.type == 'time' %}
+                                                    <div class="form-group{% if option.required %} required {% endif %}">
+                                                        <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                                                        <div class="input-group time">
+                                                            <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="HH:mm" id="input-option{{ option.product_option_id }}" class="form-control" />
+                                                            <span class="input-group-btn">
+                                                                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                                                            </span></div>
+                                                    </div>
+                                                {% endif %}
+                                                {% endfor %}
+
+                                                    {% endif %}
+
+                                                        <div class="quanTity">
+                                                            <h4>qty:</h4>
+                                                            <div class="q_d_p_wrapper">
+                                                                <div class="qty_control_wrap"> 
+                                                                    <div class="qty_control_wrap_btns minus">
+                                                                        <button type="button" class="qty_control_wrap_prev"><i class="fa fa-minus"></i></button>
+                                                                    </div>
+
+                                                                    <div class="qty_control_wrap_display_number">
+                                                                        <input type="Number" name="quantity" value="1" min="1" size="2" id="input-quantity" class="form-control">
+                                                                    </div>
+
+                                                                    <div class="qty_control_wrap_btns plus">
+                                                                        <button type="button" class="qty_control_wrap_next"><i class="fa fa-plus"></i></button>
+                                                                    </div>
+
+                                                                </div> 
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="addtocart">
+                                                        <button type="submit" class="add-cart" id="button-cart">Add to cart</button>
+                                                    </div>
+                                                </form>
+                                                <div class="product-share">
+                                                    <h4>Share: </h4>
+                                                    <ul>
+                                                        <li><a target="_blank" href="http://www.facebook.com/share.php?u={{ share }}"><img src="{{ THEME_PATH  }}images/facebook-icon.png"></a></li>
+                                                                {#   <li><a href=""><img src="{{ THEME_PATH  }}images/instagram-icon.png"></a></li>
+                                                                   <li><a href=""><img src="{{ THEME_PATH  }}images/youtube-icon.png"></a></li>#}
+                                                    </ul>
+                                                </div>
+                                            </div>	
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            {{ description }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            {% if products %} 
+                                <section class="related-products">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-6 mx-auto">
+                                                <div class="related-products-title">
+                                                    <h2>Related products</h2>
+                                                    <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row products-list">
+                                            {% for product in products %}    
+                                                <div class="col-md-4">
+                                                    <div class="product-box">
+                                                        <div class="product-image">
+                                                            <a href="{{ product.thumb }}" class="thumbnail">
+                                                                <img src="{{ product.thumb }}" class="img-responsive img-fluid">
+                                                            </a>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="product-content">
+                                                                <a href="{{ product.href }}"> <h2>{{ product.name }}</h2></a>
+                                                                <p>{{ product.description }}</p>
+                                                            </div>
+                                                            <div class="product-order">
+                                                                <div class="product-wishlist">
+                                                                    <button class="wishlist" onclick="wishlist.add('{{product.product_id}}')">
+                                                                        <img src="{{ THEME_PATH }}images/wishList.png">
+                                                                    </button>
+                                                                </div>
+                                                                <div class="product-price">
+                                                                    <label>{{ product.price }}</label>
+                                                                </div>
+                                                                <div class="addtocart">
+                                                                    <button class="cart" onclick="cart.add('{{product.product_id}}')">
+                                                                        <img src="{{ THEME_PATH }}images/openCart.png">
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </section>
+                            {% endif %}
+                            {{ footer }}  
+                            <script>
+                                jQuery(document).ready(function () {
+                                    //var countEl = document.getElementById("qty"); 
+                                    $('.plus').on('click', function () {
+                                        var countEl = $("#input-quantity");
+                                        n = Number(countEl.val());
+                                        if (n >= 1) {
+                                            n++;
+                                            countEl.val(n)
+                                        }
+                                    });
+                                    $('.minus').on('click', function () {
+
+                                        var countEl = $("#input-quantity");
+                                        n = Number(countEl.val());
+                                        if (n > 1) {
+                                            n--;
+                                            countEl.val(n)
+                                        }
+                                    });
+                                    $(document).on('submit', '#options-form', function (e) {
+                                        e.preventDefault();
+                                        cart.add('{{ product_id }}', $("#input-quantity").val());
+
+                                    });
+                                });
+                            </script>

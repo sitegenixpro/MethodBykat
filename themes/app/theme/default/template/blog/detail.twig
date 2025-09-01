@@ -1,0 +1,71 @@
+{{ header }} 
+{% if banner_image %}
+    <section class="section-inner-banner article">
+        <div class="hero-image" style="background-image: url('{{banner_image}}');">
+            <div class="container">
+                <div class="hero-text">
+                    <h1></h1>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{ content_top }}
+{% endif %}
+<section class="article-detail-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="article-info">
+                    <span class="date">{{ date }}</span>
+                    <div class="article-content">
+                        <h2>{{ heading_title }}</h2>
+                        {{ description }}
+                    </div>
+                    <div class="article-share">
+                        <h4>Share: </h4>
+                        <ul>
+                            <li><a target="_blank" href="http://www.facebook.com/share.php?u={{ share }}"><img src="{{ THEME_PATH  }}images/facebook-icon.png"></a></li>
+                                    {#<li><a href=""><img src="images/instagram-icon.png"></a></li>#}
+                                    {# <li><a href=""><img src="images/youtube-icon.png"></a></li>#}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% if related_blogs %}
+    <section class="related-products">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="related-products-title">
+                        <h2>other blogs</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row products-list">
+                {% for blog  in related_blogs %}
+                    <div class="col-md-4">
+                        <div class="article-box">
+                            <div class="article-image">
+                                <a href="{{ blog.href }}"><img src="{{ blog.image }}" class="img-responsive"></a>
+                            </div>
+                            <div class="article-info">
+                                <span class="date">{{ blog.date }}</span>
+                                <div class="article-content">
+                                    <a href="{{ blog.href }}"><h2>{{ blog.title }}</h2></a>
+                                    <div class="short-text"><p>{{ blog.description }}</p></div>
+                                    <a href="{{ blog.href }}" class="learn-more">Learn more</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}
+{{ content_bottom }}
+{{ footer }}  

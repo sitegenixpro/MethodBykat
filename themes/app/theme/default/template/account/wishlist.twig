@@ -1,0 +1,72 @@
+{{ header }}
+{{ content_top }}
+<section class="my-account-section">
+    <div class="container p-0">
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar -->
+            {{ column_left }}
+            <!-- /#sidebar-wrapper -->
+            <div id="page-content-wrapper">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light sidebar-menu-icon">
+                    <span class="navbar-toggler-icon" id="menu-toggle"></span>
+                </nav>
+                <div class="account-tabs-content">
+                    <div class="tab-content">
+                     <div class="tab-pane active show" id="mywishlist" role="tabpanel">
+                        <div class="tab-title">
+                            <h2>My Wishlist</h2>
+                        </div>
+                        <div class="products-wishlist">
+                            <div class="row">
+                                {% if products %} 
+                                {% for product in products %}
+                                <div class="col-md-6">
+                                    <div class="product-box">
+                                        <div class="product-image">
+                                            {% if product.thumb %} <a href="{{ product.href }}" class="thumbnail">
+                                                <img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}" class="img-responsive img-fluid" />
+                                            </a> 
+                                            {% endif %}
+                                        </div>
+                                        <div class="product-info">
+                                            <div class="product-content">
+                                                <h2>{{ product.name }}</h2>
+                                                <p>{{ product.description }}</p>
+                                            </div>
+                                            <div class="product-order">
+                                                <div class="product-wishlist">
+                                                    <a href="{{ product.remove }}" data-toggle="tooltip" title="{{ button_remove }}" >
+                                                        <button class="wishlist">
+                                                            <img src="{{ THEME_PATH }}images/wishList.png">
+                                                        </button>
+                                                    </a>
+                                                </div>
+                                                <div class="product-price">
+                                                    <label>{{ product.price }}</label>
+                                                </div>
+                                                <div class="addtocart">
+                                                    <button class="cart" onclick="cart.add('{{product.product_id}}')">
+                                                        <img src="{{ THEME_PATH }}images/openCart.png">
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                {% endfor %}
+                                {% else %}
+                                <div class="order-text"><p class="pl-3">{{ text_empty }}</p></div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ content_bottom }}
+{{ footer }}
+

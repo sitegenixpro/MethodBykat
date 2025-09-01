@@ -1,0 +1,88 @@
+{% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}</div>
+{% endif %}
+{% if error_warning %}
+    <div class="alert alert-warning"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+{% endif %} 
+<div class="panel-group"> 
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                
+                <a href="javascript:void(0)" id="addnewaddress"><i class="fa fa-plus-circle"></i> Add New Address</a>
+                <!-- <a href="javascript:void(0)" id="addnewaddress" class="btn btn-primary">{{ button_new_address }}</a> -->
+            </h4>
+        </div>
+        <div id="collapse1" class="panel-collapse collapse show"> 
+            {% if addresses %} 
+                {% for result in addresses %}
+                    <div class="home">
+                        <i class="fa fa-home fa-2x"></i>
+                        <div class="home-main">
+                            <div class="home-des"> 
+                                <h5>Home</h5>
+                                <p class="home-description">{{ result.address }}</p>
+                            </div> 
+                            <div class="edit-delete">
+                                <a href="javascript:void(0)" onclick="editaddress('{{result.address_id}}')" class="edit-anchor">Edit</a>
+                                 <a href="javascript:deleteaddress('{{result.address_id}}')" onclick="javascript:return confirm('Are you sure you want to delete?');" class="delete-anchor" title="Delete"> Delete</a>
+                            </div>
+                        </div>
+                    </div> 
+                {% endfor %} 
+            {% else %}
+                <p>{{ text_empty }}</p>
+            {% endif %}  
+        </div>  
+    </div>
+</div>
+
+<script>
+ //               url: 'index.php?route=account/address/country&country_id=' + this.value,
+
+    $('#addnewaddress').on('click', function () {
+        $.ajax({
+            url: 'index.php?route=account/address/add',
+            dataType: 'html',
+            beforeSend: function () {
+                
+            },
+            complete: function () {
+            },
+            success: function (json) {
+                 
+                $('#addressedit').html(json);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+            }
+        });
+    });
+    function editaddress(id){ 
+            $.ajax({
+               url: 'index.php?route=account/address/edit&address_id=' + id,
+                dataType: 'html',
+                beforeSend: function () {
+
+                },
+                complete: function () {
+                },
+                success: function (json) {
+
+                    $('#addressedit').html(json);
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+                }
+            });
+         
+    }
+    function deleteaddress(id){ 
+             $('#del_id').val(id)
+             $('#del_form').submit();
+    } 
+</script>
+ 
+<form method="post" id="del_form" action="{{ delete }}">
+     <input type="hidden" name="address_id" id="del_id" value="">
+</form>

@@ -1,0 +1,33 @@
+<section class="bannerSlide">
+   <div class="owlOne owl-carousel owl-theme owl-loaded owl-drag"> 
+     <div class="owl-stage-outer"> 
+        <div class="owl-stage">
+            {% for banner in banners %} 
+              <div class="owl-item">
+                <div class="item" style="background-image:url('{{ banner.image }}')">
+                  <div class="bannerText"> 
+                      <h2>{{ banner.title }}</h2> 
+                      {% if banner.link %}<a href="{{ banner.link }}">Explore More</a>{% endif %}  
+                  </div> 
+                </div>
+              </div> 
+             {% endfor %}  
+          </div> 
+       </div> 
+       {% if banners|length > 1 %}
+          <div class="owl-nav">
+                  <button type="button" role="presentation" class="owl-prev">
+                  </button>
+                  <button type="button" role="presentation" class="owl-next">
+                  </button>
+            </div>
+            <div class="owl-dots">
+                <button role="button" class="owl-dot active">
+                  <span></span>
+                </button>
+                <button role="button" class="owl-dot"><span></span></button>
+                <button role="button" class="owl-dot"><span></span></button>
+            </div>
+        {% endif %} 
+       </div>
+ </section>

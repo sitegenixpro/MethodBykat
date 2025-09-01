@@ -1,0 +1,87 @@
+{{ header }}
+<section class="account-login-section signup">
+    <div class="container">
+        <div class="row login-sec-row ">
+
+            <div class="signup-sec col-md-6 mx-auto">
+                {% if error_warning %}
+                    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+                {% endif %}
+                <div class="sec-title text-center">
+                    <h2>Sign up</h2>
+                    <p>Please fill in the form to create an account</p>
+                </div>
+                <form action="{{ action }}" method="post" id="register-form" enctype="multipart/form-data">
+                    <div class="account-form">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <input type="text"  name="firstname" value="{{ firstname }}" class="form-control" aria-required="true" aria-invalid="false" placeholder="Name" required="" autocomplete="nofill">
+                                    {% if error_firstname %}
+                                        <div class="text-danger">{{ error_firstname }}</div>
+                                    {% endif %}
+
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <input type="email" name="email" value="{{ email }}" class="form-control" aria-required="true" aria-invalid="false" placeholder="Email" required="" autocomplete="nofill">
+                                    {% if error_email %}
+                                        <div class="text-danger">{{ error_email }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <input type="text" name="address" value="{{ address }}" class="form-control" aria-required="true" aria-invalid="false" placeholder="Address" required="" autocomplete="nofill">
+                                    {% if error_address %}
+                                        <div class="text-danger">{{ error_address }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <input type="password" value="{{ password }}" name="password" class="form-control" placeholder="Password" autocomplete="nofill">
+                                    {% if error_password %}
+                                        <div class="text-danger">{{ error_password }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <input type="password" value="{{ confirm }}" name="confirm" class="form-control" placeholder="Repeat Password" autocomplete="nofill">
+                                    {% if error_confirm %}
+                                        <div class="text-danger">{{ error_confirm }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                {% if error_recapcha %}
+                                    <div class="text-danger">  <div class="form-group"> <strong>{{ error_recapcha }}</strong></div></div>
+                                {% endif %}
+
+                                <div class="signup-btn">
+                                    <button type="submit" class="btn btn-default g-recaptcha"  data-sitekey="{{ site_key }}"  data-callback="onSubmit" data-action='submit'>Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="//www.google.com/recaptcha/api.js" type="text/javascript" async="" defer=""></script>
+<script>
+    $('html, body').animate({
+        scrollTop: $("form#register-form .text-danger").first().offset().top - 100
+    }, 1000);
+    $("form#register-form .text-danger").first().prev('.form-control').focus().select();
+
+</script>
+<script>
+    function onSubmit(token) {
+        $("#register-form").submit();
+    }
+</script>
+{{ footer }} 

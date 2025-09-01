@@ -1,0 +1,88 @@
+{{ header }}
+<article id="homepage-container" class="homepage-container ">
+    <section id="homepage" class="homepage" style="background: url('themes/default/assets/img/banner5.webp') center no-repeat;">
+        <div class="homepage-sub">
+            <p>Find the best restaurants, cafés, and bars in UAE</p>
+        </div>
+        <div class="row homeserch-area">
+            <div class="col-md-3 p-0" id="location">
+                <select class="form-control" name="city_id">
+                    <option>Select Location </option>
+                    {%for zone in zones%}
+                    <option value="{{zone.zone_id}}" {{zone.zone_id==default_zone_id?'selected':''}}>{{zone.name}}</option>
+                    {%endfor%}
+                </select>
+            </div>
+            <div class="col-md-4 p-1">
+                <div class="ui-widget">
+                    <input type="text" name="location" id="area_location" autocomplete="off" class="form-control ui-autocomplete-input" placeholder="Start typing to search..."/>
+                </div>
+            </div>
+            <!--            <div class="col-md-2 p-1">
+                            <input type="submit" value="Search" class="btn btn-primary"/>
+                        </div>-->
+        </div>
+
+
+
+    </section>	
+    <section id="order-steps" class="p-5 ">
+        <div class="container">
+            <div class="row justify-content-between">
+                <div class="col-md-4 text-center"><img src="themes/default/assets/img/restaurant.svg" alt="Find Restaurant" width="40" height="40">
+                    <span class="p-l-md step-text">Find a restaurant</span>
+                </div>
+                <div class="col-md-4 text-center">
+                    <img src="themes/default/assets/img/meal.svg" alt="Find Restaurant" width="40" height="40">
+                    <span class="p-l-md step-text">Order your meal</span>
+                </div>
+                <div class="col-md-4 text-center">
+                    <img src="themes/default/assets/img/happy.svg" alt="Find Restaurant" width="40" height="40">
+                    <span class="p-l-md step-text">Enjoy your food</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{content_top}}
+
+    {% if top_restaurants %}
+    <section id="top-crestauratns-sec" class="top-restauratns-sec p-5">
+        <div class="container">
+            <div class="row top-restauratns-row">
+                <div class="heading col-md-12">
+                    <h2>Top Restaurants of this month</h2>
+                    <div class="line"></div>
+                </div>
+                {% for restaurant in top_restaurants %}
+                <div class="col-md-4 col-sm-6 col-xs-6 top-restauratns">
+                    <a href="{{restaurant.href}}">    
+                        <div class="overlay-resturant">
+                            <img src='{{restaurant.image}}'><p class=""> {{restaurant.name}}</p>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </section>
+    {% endif %}
+    <section class="download-app p-5" id="download-app">
+        <div class="container">
+            <div class="row justify-content-between">
+                <div class="col-md-12 food-love text-center">
+                    <h3>Download the food you love </h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris ultricies,<br>elit ac consequat mattis, tortor nulla lobortis purus, nec fringilla metus ex quis tellus.
+                    </p>
+                    <div class="download-app-stores">
+                        <img src='themes/default/assets/img/googlestore.png' class="play-store"/>
+                        <img src='themes/default/assets/img/applestore.png' class="apple-store"/>
+                    </div>
+                </div>
+                <div class="col-md-6"></div>
+            </div>
+        </div>
+    </section>
+</article>
+{{ footer }}

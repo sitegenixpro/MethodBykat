@@ -1,0 +1,20 @@
+{% if instagram_feeds %}
+
+    <section class="instagram-gallery" id="instagram">
+        <div class="insta-waper">
+            <div class="container">
+                <h5>@METHODMVT</h5>
+                <h3>insta gallery</h3>
+                <div class="instagram-wraper">
+                    {% for instagram in instagram_feeds %}
+                        <div class="col-3 instagram-box">
+                            <a href="{{ instagram.permalink?instagram.permalink:'https://www.instagram.com/'~instagram.username }}" target="_blank"> 
+                                <img src="{{ instagram.thumbnail_url?instagram.thumbnail_url:instagram.media_url }}">
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}

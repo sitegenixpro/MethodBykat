@@ -1,0 +1,25 @@
+{{ header }} 
+{{ content_top }}
+<div class="career_c">
+    <div class="container" id="content">  
+        <div class="row">
+            {{ column_left }}
+             {% if careers %}
+                {% for career in careers %}
+                    <div class="col-md-4 no-pad">
+                        <div class="career_d">
+                            <a href='{{ career.href }}'>{{ career.title }}</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %} 
+            {% endif %}
+ 
+            <div class="row">
+                <div class="col-sm-12 text-center">{{ pagination }}</div>
+             </div>
+        </div> 
+    </div> 
+</div>
+{{ content_bottom }}
+{{ footer }}  

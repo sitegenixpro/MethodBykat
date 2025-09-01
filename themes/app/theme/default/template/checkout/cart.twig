@@ -1,0 +1,171 @@
+{{ header }}
+{{ content_top }}
+<style>
+    .delete button,.delete button:hover{
+        background: transparent;
+        border: none;
+        color: #c7c7c7;
+        cursor: pointer;
+    }
+    .delete button.update {
+        margin-left: 15px;
+        font-size: 20px;
+        text-align: center;
+        vertical-align: middle;
+    }
+    .delete button.update .fa{
+
+    }
+</style>
+{{ content_top }}
+<section class="checkoutCart">
+    <div class="container">
+        <div class="my-cart-list">
+            <div class="my-cart-main">
+                <div id="myorders" class="tab-pane fade active show">
+                    <div class="my-responsive-table">
+                        <div class="title">
+                            <h2>My Cart</h2>
+                        </div>
+                        {% if error_warning %}
+                            {#   <div class="alert alert-dangour alert-dismissible"><i class="fas fa-check-excla"></i> {{ error }}
+                                   <button type="button" class="close" data-dismiss="alert">&times;</button>
+                               </div>#}
+                            <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }} <button type="button" class="close" data-dismiss="alert">×</button></div>
+                        {% endif %}
+                        {% if success %}
+                            <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+                                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                            </div>
+                        {% endif %}
+                        {% if products %}
+                            <form action="{{ action }}" method="post" enctype="multipart/form-data">
+                                <div class="table-responsive">
+                                    <table id="dtOrder" class="order-table table-sm" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr>
+                                                <th class="th-sm">Image</th>
+                                                <th class="th-sm">Product Title</th>
+                                                <th class="th-sm">Price</th>
+                                                <th class="th-sm">Qty.</th>
+                                                <th class="th-sm">Total</th>
+                                                <th class="th-sm">Remove</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for product in products %}
+                                                <tr class="cart-spacing">
+                                                    <td>
+                                                        <a href="{{ product.href }}">
+                                                            <div class="product-image">
+                                                                <img src="{{ product.thumb }}" class="img-responsive">
+                                                            </div>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <div class="img-description">
+                                                            <a href="{{ product.href }}">{{ product.name }} {% if product.stock is empty %} <span class="text-danger">***</span> {% endif %}
+</a> 
+                                                            {% if product.option %}
+                                                                {% for option in product.option %} 
+                                                                    <small>{{ option.name }}: {{ option.value }}</small> <br/>
+                                                                {% endfor %}
+                                                            {% endif %}
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="price">
+                                                            <p>{{ product.price }}</p>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="quantity">
+                                                            <div class="wrapper" id="product">
+                                                                <div class="q_d_p_wrapper">
+                                                                    <div class="qty_control_wrap">
+                                                                        <div class="qty_control_wrap_btns minus" data-minus="{{ product.cart_id }}">
+                                                                            <button type="button" class="qty_control_wrap_prev"><i class="fa fa-minus"></i></button>
+                                                                        </div>
+                                                                        <div class="qty_control_wrap_display_number">
+                                                                            <input type="number" name="quantity[{{ product.cart_id }}]" value="{{ product.quantity }}" size="2" id="quantity-{{ product.cart_id }}" class="form-control">
+                                                                        </div>
+                                                                        <div class="qty_control_wrap_btns plus" data-plus="{{ product.cart_id }}">
+                                                                            <button type="button" class="qty_control_wrap_next"><i class="fa fa-plus"></i></button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="total">
+                                                            <p>{{ product.total }}</p>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="delete text-center">
+                                                            {#<a href="#"><img src="images/cart-remove.png" class="img-responsive"></a>#} 
+                                                            <button type="button" data-toggle="tooltip" title="{{ button_remove }}" onclick="cart.remove('{{ product.cart_id }}');" class="remove"><img src="/themes/app/theme/default/images/cart-remove.png" class="img-responsive"></button>
+                                                            <button type="submit" data-toggle="tooltip" title="{{ button_update }}" class="update"><i class="fa fa-refresh"></i></button>
+
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container cart-checkout">
+        <div class="row justify-content-between align-items-end">
+            <div class="col-md-4">
+                <div class="continue-shopping">
+                    <a href="{{ continue }}">  <button type="button"  class="btn btn-white">{{ button_shopping }}</button></a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="total">
+                    {% for total in totals %}
+                        <h3 class="bill-{{total.class}}">{{ total.title }}: {{ total.text }}</h3>
+                    {% endfor %}
+                </div>
+                <div class="checkoutCart-shopping">
+                    <a href="{{ checkout }}"><button type="button" class="btn btn-default">{{ button_checkout }}</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ content_bottom }}
+{{ footer }} 
+<script>
+
+    jQuery(document).ready(function () {
+        //var countEl = document.getElementById("qty"); 
+        $('.plus').on('click', function () {
+            var countEl = $("#quantity-" + $(this).data('plus'));
+            n = Number(countEl.val());
+            if (n >= 1) {
+                n++;
+                countEl.val(n)
+            }
+        });
+        $('.minus').on('click', function () {
+
+            var countEl = $("#quantity-" + $(this).data('minus'));
+            n = Number(countEl.val());
+            if (n > 1) {
+                n--;
+                countEl.val(n)
+            }
+        });
+
+    });
+
+</script>

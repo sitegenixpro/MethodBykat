@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<!--[if IE 8 ]><html dir="{{ direction }}" lang="{{ lang }}" class="ie8"><![endif]-->
+<!--[if IE 9 ]><html dir="{{ direction }}" lang="{{ lang }}" class="ie9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!-->
+
+<html lang="en">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title>{{ title }} </title>
+        <base href="{{ base }}" />
+        {% if description %}
+            <meta name="description" content="{{ description }}" />
+        {% endif %}
+        {% if keywords %}
+            <meta name="keywords" content="{{ keywords }}" />
+        {% endif %}
+        <meta name="robots" content="noindex,nofollow" />
+        <!-- Bootstrap CSS -->
+        <link href="{{ icon }}" rel="icon">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.css">
+        <link rel="stylesheet" type="text/css" href="{{THEME_PATH}}css/style.css">
+        <link rel="stylesheet" type="text/css" href="{{THEME_PATH}}css/newstyle.css">
+        <link rel="stylesheet" href="{{THEME_PATH}}css/viewbox.css">
+        <link rel="stylesheet" type="text/css" href="{{THEME_PATH}}css/owl.carousel.min.css">
+        <link rel="stylesheet" type="text/css" href="{{THEME_PATH}}css/owl.theme.default.min.css">
+
+        {% if styles %}
+            {% for style in styles %}
+                <link rel="{{ style.rel }}" type="text/css" href="{{ style.href }}">
+            {% endfor %}
+        {% endif %}
+
+        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <!-- <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script> -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
+    </head>
+    <body class="{{body_class}}">
+        
+        <header class="headertop-nav" 
+                {% if mbk_mapi_jwt %}
+                style="display:none;"
+                {% endif %}
+                 {% if mobile=='/index.php?route=account/member/mobile' %}
+                style="display:none;"
+                {% endif %}
+                {% if mobile=='/index.php?route=register/member/mobile' %}
+                style="display:none;"
+                {% endif %}
+                  {% if mobile=='/get-register-mobile' %}
+                style="display:none;"
+                {% endif %}
+                
+                {% if mobile=='/index.php?route=account/register/mobile/' %}
+                style="display:none;"
+                {% endif %}
+                
+                 {% if mobile=='/index.php?route=account/register/mobile/' %}
+                style="display:none;"
+                {% endif %}
+                 {% if mobile=='/index.php?route=account/register/mobile' %}
+                style="display:none;"
+                {% endif %}
+                
+               
+                >
+                
+            <div class="container">
+                <div class="row">
+                    <div class="navigation-wrap bg-light start-header start-style">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-12">
+                                    <nav class="navbar navbar-expand-md navbar-light">
+
+                                        <a class="navbar-brand" href="{{ base }}"><img src="{{logo?logo:THEME_PATH~'images/header-logos.png'}}" alt=""></a>  
+
+                                        <div class="header-mob-soc">
+                                            <div class="mobile-user social-media">
+                                                <ul>
+                                                    <li>
+                                                        <span class="my-account-settings">{{firstl}}{{lastl}}</span> 
+                                                        <div class="my-account-dropdown">
+                                                            <ul>
+                                                                <li>
+                                                                    <a href="">My Account</a>
+                                                                </li>
+                                                                <li>
+                                                                    <a href="">Payment history</a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                            <span class="navbar-toggler-icon"></span>
+                                            </button>
+                                        </div>
+
+                                        
+
+                                        <div class="collapse navbar-collapse" id="navbarSupportedContent" > 
+                                            <ul class="navbar-nav ml-auto py-4 py-md-0 navtop">
+
+                                                {% if header_menus %}
+
+                                                    {% for menu in header_menus %}
+                                                        <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4 {{ menu.class }}">
+                                                            {% if menu.child_menus %}
+                                                                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">{{ menu.title }}</a>
+                                                                <div class="dropdown-menu">
+                                                                    {% for child in menu.child_menus %}
+                                                                        <a class="dropdown-item" href="{{ base ~ child.keyword }}">{{ child.title }}</a>
+                                                                    {% endfor %}
+                                                                </div>
+                                                            {% else %}
+
+                                                                <a class="nav-link" href="{{ base ~ menu.keyword }}">{{ menu.title }}</a>
+                                                            {% endif %}
+                                                        </li>
+                                                    {% endfor %}
+                                                {% endif %}
+                                                <div class="social-media">
+                                                    <ul>
+                                                        <li><a href="{{ cart }}" data-toggle="tooltip" title="SHOPPING CART"><img src="{{THEME_PATH}}images/header-cart-icon.png"><span id="cart-total">{{ cart_total?cart_total:'' }}</span></a></li>
+                                                        <li><a href="{{ wishlist }}"><img src="{{THEME_PATH}}images/header-wishlist-icon.png"></a></li>
+                                                                {% if logged %}
+                                                            <!-- <li><a href="{{ account }}"><img src="{{THEME_PATH}}images/header-close-icon.png"></a></li> -->
+                                                            <li>
+                                                                <span class="my-account-settings">{{firstl}}{{lastl}}</span>
+                                                                <div class="my-account-dropdown">
+                                                                    <ul>
+                                                                        <li>
+                                                                            <a href="https://mbk.scdwapps.com/account">My Account</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="https://mbk.scdwapps.com/payment-history">Payment history</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="https://mbk.scdwapps.com/my-orders">Order history</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="https://mbk.scdwapps.com/change-password">Change Password</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="https://mbk.scdwapps.com/wishlist">My Wishlist</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="https://mbk.scdwapps.com/logout">Logout</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </li>
+                                                                {% else %}       
+                                                            <li><a href="{{ login }}"  data-toggle="tooltip" title="SIGN IN"><img src="{{THEME_PATH}}images/header-close-icon.png"></a></li>
+
+                                                        {% endif %}
+                                                    </ul>
+                                                </div>
+                                            </ul>
+                                        </div>
+                                    </nav>    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" value="{{ curr_page }}" id="curr_page">
+        </header>
+        <style>
+        .alert-dismissible {
+            padding-right: 0;
+            margin-left: 12%;
+            margin-right: 15%;
+        }
+        </style>
+
+        <script>
+            $( ".my-account-settings" ).click(function() {
+              $( ".my-account-dropdown" ).toggleClass("open");
+            });
+        </script>

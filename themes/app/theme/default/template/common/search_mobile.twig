@@ -1,0 +1,28 @@
+<div id="search" class="input-group searchForm">
+    <div class="mobile-search-div" id="mobile-search-div" style="display: none;">
+        <div class="dropdown-search">
+            <div class="dropdown-search-nav">
+                <a id="dLabel" data-id="{{ category_id }}" class="dropdown-select" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    {{ category_name?category_name:'All' }}
+                    <span class="caret"></span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="dLabel">
+                    <li data-id="">All</li>
+                        {% for category in categories %}
+                        <li data-id="{{ category.category_id }}">{{ category.name }}</li>
+                        {% endfor %}
+                </ul>
+            </div>
+            <input type="text" name="search" value="{{ search }}" placeholder="{{ text_search }}" class="form-control input-lg ui-autocomplete-input search_products_input" />
+         <button class="btn btn-default btn-lg header-search-button">mobilbutton</button>
+        </div>
+    </div>                                        
+    <span class="top mobile-search-btn">
+        <i class="fa fa-search" aria-hidden="true"></i>
+       
+    </span>
+</div>
+
+
+
+

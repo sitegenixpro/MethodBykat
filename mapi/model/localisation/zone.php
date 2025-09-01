@@ -1,0 +1,28 @@
+<?php
+
+class ModelLocalisationZone extends Model {
+
+    public function getZone($zone_id) {
+        $query = $this->db->query("SELECT * FROM " . DB_PREFIX . "zone WHERE zone_id = '" . (int) $zone_id . "' AND status = '1'");
+
+        return $query->row;
+    }
+
+    public function getZonesByCountryId($country_id = "") {
+        $zone_data = $this->cache->get('zone.' . (int) $country_id);
+
+        if (!$zone_data) {
+            if ($country_id) {
+                $query = $this->db->query("SELECT * FROM " . DB_PREFIX . "zone WHERE country_id = '" . (int) $country_id . "' AND status = '1' ORDER BY name");
+            } else {
+                $query = $this->db->query("SELECT z.* FROM " . DB_PREFIX . "zone z join " . DB_PREFIX . "country c on z.country_id=c.country_id  WHERE z.status = '1' and c.status = '1' ORDER BY z.name");
+            }
+            $zone_data = $query->rows;
+
+            $this->cache->set('zone.' . (int) $country_id, $zone_data);
+        }
+
+        return $zone_data;
+    }
+
+}

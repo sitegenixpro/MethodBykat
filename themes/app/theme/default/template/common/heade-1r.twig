@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<!--[if IE 8 ]><html dir="{{ direction }}" lang="{{ lang }}" class="ie8"><![endif]-->
+<!--[if IE 9 ]><html dir="{{ direction }}" lang="{{ lang }}" class="ie9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!-->
+<html dir="{{ direction }}" lang="{{ lang }}">
+    <!--<![endif]-->
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>{{ title }}</title>
+        <base href="{{ base }}" />
+        {% if description %}
+            <meta name="description" content="{{ description }}" />
+        {% endif %}
+        {% if keywords %}
+            <meta name="keywords" content="{{ keywords }}" />
+        {% endif %}
+        <link href="{{THEME_PATH}}stylesheet/bootstrap.min.css" rel="stylesheet" media="screen" />
+        {# <link href="{{THEME_PATH}}stylesheet/all.css" rel="stylesheet" type="text/css" /> #}
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css" integrity="sha384-Bfad6CLCknfcloXFOyFnlgtENryhrpZCe29RTifKEixXQZ38WheV+i/6YWSzkz3V" crossorigin="anonymous">
+        <link rel="stylesheet" type="text/css" href="{{THEME_PATH}}stylesheet/owl.carousel.min.css">
+        <link rel="stylesheet" type="text/css" href="{{THEME_PATH}}stylesheet/style.css">
+        <link rel="stylesheet" type="text/css" href="{{THEME_PATH}}stylesheet/slick.css">
+        {% for style in styles %}
+            <link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />
+        {% endfor %}
+        {% for script in scripts %}
+            <script src="{{ script }}" type="text/javascript"></script>
+        {% endfor %}
+        <script src="/themes/app/theme/default/javascript/jquery-3.4.1.slim.min.js"></script>
+
+        {% for link in links %}
+            <link href="{{ link.href }}" rel="{{ link.rel }}" />
+        {% endfor %}
+        {% for analytic in analytics %}
+            {{ analytic }}
+        {% endfor %}
+    </head>
+    <body>
+        <header>
+            <div class="topBar">
+                <div class="container">
+                    <div class="row">
+                        {{topmenu}}
+                        <div class="col-md-4">
+                            <div class="innerRight">
+                                {% if logged %}
+                                    <a href="{{ account }}" >{{ text_account }}</a> 
+                                    <a href="{{ logout }}" class="slaSh" >{{ text_logout }}</a>
+                                {% else %}
+                                    <a class="manIcon" href="{{ register }}">{{ text_register }}</a>
+                                    <a class="slaSh"  href="{{ login }}">{{ text_login }}</a>
+                                {% endif %} 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mainBar">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <div class="logoIcon">
+                                {% if logo %}<a href="{{ home }}"><img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" class="img-responsive" /></a>{% else %}
+                                    <h1><a href="{{ home }}">{{ name }}</a></h1>
+                                    {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="formDiv">  
+                                {{ search }} 
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menuItms">
+                                <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                                    <div class="collapse navbar-collapse menuDiv" id="navbarSupportedContent">
+                                        <ul class="navbar-nav menuListing">
+                                            {{menu}}
+                                            <li class="nav-item dropdown">
+                                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    About Us
+                                                </a>
+                                                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+
+                                                    <a class="dropdown-item" href="/company-profile">Company Profile</a>
+                                                    <div class="dropdown-divider"></div>
+
+                                                    <a class="dropdown-item" href="/testimonials">Testimonials</a>
+                                                    <div class="dropdown-divider"></div>
+
+                                                    <a class="dropdown-item" href="/careers">Careers</a>
+                                                    <div class="dropdown-divider"></div>
+
+                                                </div>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" href="/certifications">Certification</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" href="/customer-support">Support</a>
+                                            </li>
+                                            <li class="nav-item"> 
+                                                <a class="nav-link" id="cart" href="{{ cart }}"> 
+                                                    <img src="{{THEME_PATH}}image/cart.png">
+                                                    <div class="cart-total-container">
+                                                        {% if noofproducts|length > 0 %} 
+                                                            <span id="cart-total">{{noofproducts|length}}</span>
+                                                        {% endif %}
+                                                    </div> 
+                                                </a> 
+                                            </li> 
+                                        </ul>
+                                    </div>
+                                </nav>
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </header>
+
+

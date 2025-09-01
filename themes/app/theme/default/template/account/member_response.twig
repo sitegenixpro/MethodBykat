@@ -1,0 +1,53 @@
+{{ header }}
+{{ content_top }}
+
+<section class="section-member-features">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 p-sm-0">
+                <div class="feature-box text-center">
+                    {% if success %}
+                        <h1>Subscribed Successfully</h1>
+                    {% else %}
+                        <h1>Error!</h1>
+                    {% endif %}
+                    {{ message }}
+                    <br/>
+                    {% if showexitbtn==1 %}
+                        <div class="save-changes">
+                            <button class="btn btn-default" onClick="window.flutter_inappwebview.callHandler('paymentResponse', '1','{{payed}}');"  id="exit" >Countinue</button>
+                        </div>
+                    {% else %}
+                        <div class="save-changes">
+                           
+                            <button class="btn btn-default" onClick="window.flutter_inappwebview.callHandler('paymentResponse', '1','{{payed}}');" id="exit" >Go Back</button>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+{{ content_bottom }}
+
+{{ footer }}
+<script>
+$(document).ready(function(){
+    var myWindow;
+  $("#exit , #back").click(function(){
+   //alert("The paragraph was clicked.");
+ //  var customWindow = window.open('http://mbk.lbatechnologies.com/index.php?route=account/member/message', '_blank', '');
+    customWindow.close();
+   // window.open('location of current page', '_self', '');
+    window.top.close();
+    window.close();
+    
+     
+  
+ 
+   
+  });
+
+});
+</script>

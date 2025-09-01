@@ -1,0 +1,115 @@
+    {{ header }}
+<article id="page-data">
+    {% if default_category and default_category.banner_image %}
+        <section class="section-inner-banner">
+            <div class="hero-image" style="background-image: url({{default_category.banner_image}});">
+                <div class="container">
+                    <div class="hero-text">
+                        <h1>{{ default_category.name }}</h1>
+                        {{ default_category.description }}
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+    <section class="section-shop-listing">
+        <div class="container">
+            {% if categories %}
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="shop-menu-nav">
+                            <ul class="nav nav-pills justify-content-center">
+                                {% for category in categories %}
+                                    <li class="nav-item">
+                                        <a class="nav-link {{category.category_id==default_category.category_id?'active':''}} request-data" data-toggle="pill" href="{{ category.href }}">{{ category.name }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="shop-products-content">
+                <div class="tab-content">
+                    <div class="tab-pane container active" id="cat{{default_category.category_id}}">
+                        <div class="row">
+                            {% if products %}
+                                {% for product in products %}
+                                    <div class="col-md-4">
+                                        <div class="product-box">
+
+                                            <div class="product-image">
+                                                <a href="{{ product.thumb }}" class="thumbnail">
+                                                    <img src="{{ product.thumb }}" class="img-responsive img-fluid">
+                                                </a>
+                                            </div>
+                                            <div class="product-info">
+                                                <div class="product-content">
+                                                    <a href="{{ product.href }}"> <h2>{{ product.name }}</h2></a>
+                                                    <p>
+                                                        {{ product.description }}
+                                                    </p>
+                                                </div>
+                                                <div class="product-order">
+                                                    <div class="product-wishlist">
+                                                        <button class="wishlist" onclick="wishlist.add('{{product.product_id}}')">
+                                                            <img src="{{ THEME_PATH }}/images/wishList.png">
+                                                        </button>
+                                                    </div>
+                                                    <div class="product-price" >
+                                                        <label>{{ product.price }}</label>
+                                                    </div>
+                                                    <div class="addtocart">
+                                                        <button class="cart" onclick="cart.add('{{product.product_id}}')">
+                                                            <img src="{{ THEME_PATH }}/images/openCart.png">
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="pagination" id="pagination">
+        <div class="container">
+            <div class="row">
+                {{ pagination }}
+            </div>
+        </div>
+    </div>
+    <script>
+        $("div.pagination ul").removeClass('pagination');
+        $("div.pagination ul").addClass("nav justify-content-center");
+        $("div.pagination ul li a").addClass("request-data");
+        $(function () {
+            $(".request-data").on('click', function (e) {
+                e.preventDefault();
+                requestData($(this));
+            });
+        });
+
+        $(function(){
+            $('.thumbnail').viewbox({
+                setTitle: true,
+                margin: 20,
+                resizeDuration: 300,
+                openDuration: 200,
+                closeDuration: 200,
+                closeButton: true,
+                navButtons: false,
+                closeOnSideClick: true,
+                nextOnContentClick: true
+            });
+        });
+    </script>
+</article>
+{{ footer }}
+

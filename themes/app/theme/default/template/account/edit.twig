@@ -1,0 +1,272 @@
+<div id="userinformation" class="tab-pane fade {% if show_wishlist is empty %} in active show {% endif %}">
+    <form action="{{ action }}" method="post" enctype="multipart/form-data" id="partner-register-form">
+        <div class="NameEmail">
+            <div class="name">
+                <div class="form-group">
+                    <label for="fname"><b>{{"Title"}}<span class="required">*</span></b></label>
+                    <select class="form-control title" aria-required="true" aria-invalid="false" name="gender" required="">
+                        <option value="">Select</option>
+                        <option value="male" {{ gender=='male'?'selected':'' }}>Mr</option>
+                        <option value="female" {{ gender=='female'?'selected':'' }}>Ms</option>
+                    </select>
+                    {% if error_gender %}
+                        <div class="text-danger">{{ error_gender }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="name">
+                <label for="fname"><b>{{entry_firstname}}<span class="required">*</span></b></label>
+                <div class="input-icons"> 
+                    <input type="text" name="firstname" value="{{ firstname }}" placeholder="{{ entry_firstname }}" id="input-firstname"  required=""/>
+                    <i class="fa fa-pencil"></i>
+                </div>
+                {% if error_firstname %}
+                    <div class="text-danger">{{ error_firstname }}</div>
+                {% endif %}
+            </div>
+            <div class="name">
+                <label for="fname"><b>{{entry_lastname}}</b></label>
+                <div class="input-icons"> 
+                    <input type="text" name="lastname" value="{{ lastname }}" placeholder="{{ entry_lastname }}" id="input-lastname"     />
+                    <i class="fa fa-pencil"></i>
+                </div>
+                {#{% if error_lastname %}
+                    <div class="text-danger">{{ error_lastname }}</div>
+                {% endif %}#}
+            </div>
+        </div>
+
+        <div class="NameEmail">
+            <div class="email">
+                <label for="email" class="email"><b>Email<span class="required">*</span></b></label>
+                <div class="input-icons"> 
+                    <input type="email" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" required="" readonly=""/>
+                    {#<i class="fa fa-pencil"></i>#}
+                </div>
+                {# {% if error_email %}
+                     <div class="text-danger">{{ error_email }}</div>
+                 {% endif %}#}
+            </div>
+            <div class="email">
+                <label for="email" class="email"><b>Mobile Number <span class="required">*</span></b></label>
+                <div class="input-icons"> 
+                    <input type="tel" name="telephone" value="{{ telephone }}" placeholder="{{ "Mobile Number" }}" id="input-telephone" required="" />
+
+                    <i class="fa fa-pencil"></i>
+                </div>
+                {% if error_telephone %}
+                    <div class="text-danger">{{ error_telephone }}</div>
+                {% endif %}
+            </div>
+            <div class="email">
+                <label for="designation" class="email"><b>{{"Designation"}}</b></label>
+                <div class="input-icons"> 
+                    <input type="text" name="designation" value="{{ designation }}" placeholder="{{ entry_designation }}" id="input-designation" />
+
+                    <i class="fa fa-pencil"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="NameEmail">
+
+            <div class="email">
+                <label for="url" class="email"><b>{{"Url"}}</b></label>
+                <div class="input-icons"> 
+                    <input type="text" name="url" value="{{ url }}" placeholder="{{ entry_url }}" id="input-url" />
+
+                    <i class="fa fa-pencil"></i>
+                </div>
+
+            </div>
+            <div class="email">
+                <label for="url" class="email"><b>{{"Phone Number"}} <span class="required">*</span></b></label>
+                <div class="input-icons"> 
+                    <input type="tel" name="company_phone" value="{{ company_phone }}" size="40"  aria-required="true" aria-invalid="false" placeholder="Phone Number" required="" autocomplete="off">
+
+                    <i class="fa fa-pencil"></i>
+                </div>
+                {% if error_company_phone %}
+                    <div class="text-danger">{{ error_company_phone }}</div>
+                {% endif %}
+            </div>
+        </div>  
+            
+             <div class="NameEmail">
+            <div class="name">
+                <label for="psw"><b>Password</b></label>
+                <div class="input-icons">
+                    <input type="password" name="password" value="{{ password }}" placeholder="{{ "********" }}" id="input-password"/>
+                    <i class="fa fa-pencil"></i>
+                </div>
+                {% if error_password %}
+                    <div class="text-danger">{{ error_password }}</div>
+                {% endif %}
+            </div>
+            <div class="name">
+                <label for="psw"><b>Confirm Password</b></label>
+                <div class="input-icons">
+                    <input type="password" name="confirm" value="{{ confirm }}" placeholder="{{ "********" }}" id="input-confirm" />
+                    <i class="fa fa-pencil"></i>
+                </div>
+                {% if error_confirm %}
+                    <div class="text-danger">{{ error_confirm }}</div>
+                {% endif %}  
+            </div>
+        </div>  
+        <div class="pl-3">
+            <h5> Required Partner Status:<span class="required">*</span></h5>
+        </div>
+        <div class="NameEmail">
+
+            <div class="email">
+
+                <div class="radio-buttons typesBar productFilter">
+                    <div class="custCheck">
+                        <p>
+                            <input type="radio" name="partner" id="partner-system" required="" value="System integrator" {{ partner=="System integrator"?"checked='checked'":"" }}>
+                            <label for="partner-system">System integrator</label>
+                        </p>
+                    </div>
+                    <div class="custCheck">
+                        <p>
+                            <input type="radio" name="partner" id="partner-reseller" value="Reseller" {{ partner=="Reseller"?"checked='checked'":"" }}>
+                            <label for="partner-reseller">Reseller</label>
+                        </p>
+                    </div>
+                    {#   <div class="custCheck">
+                           <p>
+                               <input type="radio" name="partner" id="partner-other" value="Other" {{ partner=="Other"?"checked='checked'":"" }}>
+                               <label for="partner-other">Other</label>
+                           </p>
+                       </div>#}
+                    {% if error_partner %}
+                        <div class="text-danger">{{ error_partner }}</div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+        <div id="partner-questions" {{ partner=="Other"?"style='display:none;'"}}>
+            <div class="NameEmail">
+                <div class="name">
+                    <div class="form-group">
+                      <b>  <p class="field-label" id="distributor-label">{{ partner=="Reseller"?"Do You Have An Existing Distributor or Vendor that you buy from?":"Do You Have An Existing Distributor?" }}<span class="required">*</span></p></b>
+                        <select class="form-control" aria-required="true" aria-invalid="false" name="distributor[]" required="" multiple="">
+                            <option value="Please Select">Please Select</option>
+                            {% for dist in distributors  %}
+                                <option value="{{ dist }}" {% if dist in distributor %}selected{% endif %}>{{ dist }}</option>
+                            {% endfor %}
+                            <option value="Others" {{ distributor=="Others"?'selected':'' }}>Others</option>
+                        </select>
+                        {% if error_distributor %}
+                            <div class="text-danger">{{ error_distributor }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="name" id="other-distributor" {{ distributor!="Others"?'style="display:none;"':'' }}>
+                    <div class="form-group">
+                        <p class="field-label" ><b>Distributor or Vendor Name<span class="required">*</span></b></p>
+                        <div class="input-icons"> 
+                            <input type="text" name="other_distributor_name" value="{{ other_distributor_name }}" placeholder="{{ "Distributor or Vendor Name"}}" id="input-other-distributor" />
+                            <i class="fa fa-pencil"></i>
+                        </div>
+                        {% if error_other_distributor %}
+                            <div class="text-danger">{{ error_other_distributor }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="NameEmail">
+                <div class="name">
+                    <div class="form-group"> 
+                        <p class="field-label" ><b>What Other Brands Of Cabling Do You Offer?<span class="required">*</span></b></p>
+                        <select class="form-control" aria-required="true" aria-invalid="false" name="brand[]" multiple=""  required="">
+                            <option value="Please Select">Please Select</option>
+                            {% for b in brands  %}
+                                <option value="{{ b }}" {% if b in brand %} selected {% endif %} >{{ b }}</option>
+                            {% endfor %}
+                            <option value="Others" {% if "Others" in brand %} selected {% endif %}>Others</option>
+                        </select>
+                    </div>
+                    {% if error_brand %}
+                        <div class="text-danger">{{ error_brand }}</div>
+                    {% endif %}
+                </div>
+                <div class="name" id="other-brand" {% if "Others" not in brand %} style="display: none;" {% endif %}>
+                    <div class="form-group">
+                        <p class="field-label" ><b>Brand Name<span class="required">*</span></b></p>
+                        <div class="input-icons"> 
+                            <input type="text" name="other_brand_name" value="{{ other_brand_name }}" placeholder="{{ "Brand Name"}}" id="input-other-brand" />
+                            <i class="fa fa-pencil"></i>
+                        </div>
+                        {% if error_other_brand %}
+                            <div class="text-danger">{{ error_other_brand }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="NameEmail">
+                <div class="name">
+                   <b><p class="field-label" id="label-authorize">{{ partner=="Reseller"?"Are you an authorized reseller of any Cabling System Brands?":"Are you an authorized System Integrator?" }} <span class="required">*</span></p></b>
+                    <div class="form-group">
+                        <select class="form-control col-sm-6" name="approved_installer" aria-required="true" aria-invalid="false" required="">
+                            <option value="Please Select">Please Select</option>
+                            <option value="Yes" {{ approved_installer=="Yes"?'selected':'' }}>Yes</option>
+                            <option value="No" {{ approved_installer=="No"?'selected':'' }}>No</option>
+                        </select>
+                        {% if error_approved_installer %}
+                            <div class="text-danger">{{ error_approved_installer }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="NameEmail">
+                <div class="name">
+                    <label for="email"><b>Upload Trade License<span class="required">*</span></b></label>
+                </div>
+                <div class="name">
+                    <div class="form-group"> 
+                        <input type="file" name="trade_license" class="form-control" {% if not trade_license  %} required="" {% endif %}>
+                        <input type="hidden" name="prev_trade_license" value="{{ trade_license }}">
+                    </div>
+                </div>
+            </div>
+            <div class="NameEmail">
+                <div class="name">
+                    <label for="email"><b>Upload Tax Certificate<span class="required">*</span></b></label>
+                </div>
+                <div class="name">
+
+                    <div class="form-group"> 
+                        <input type="file" name="tax_certificate" class="form-control" {% if not tax_certificate  %} required="" {% endif %}>
+                        <input type="hidden" name="prev_tax_certificate" value="{{ tax_certificate }}">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <script type="text/javascript">
+
+            $(document).ready(function () {
+                if ($("form#partner-register-form div.text-danger").length) {
+
+                    $('html, body').animate({
+                        scrollTop: $("form#partner-register-form div.text-danger").first().offset().top - 60
+                    }, 1000);
+                }
+
+            });
+
+        </script>
+      
+
+        <button class="save-changes" value="Save Changes" type="submit"><b>Save Changes</b><i class="fa fa-chevron-right"></i></button>
+    </form>
+</div>
